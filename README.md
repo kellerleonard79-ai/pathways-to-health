@@ -13,7 +13,8 @@ schedule.html    Schedule page
 ask.html         Ask A Question form: questions for speakers (linked from the Speakers page and footer)
 feedback.html    Feedback form for after the event (UNLINKED — see below)
 css/styles.css   All styles (design tokens at the top)
-js/main.js       Mobile menu, header scroll border, registration form, hero paths, countdown, footer year
+js/main.js       Mobile menu, speaker cards, form validation and submission, hero paths, countdown, footer year
+js/speakers.js   The confirmed-speaker list (empty until speakers are confirmed)
 supabase/        Form backend: database migrations and the "register", "ask" and "feedback" Edge Functions
 ```
 
@@ -22,7 +23,8 @@ supabase/        Form backend: database migrations and the "register", "ask" and
 - **Design system:** colors, type, spacing and component rules are documented in `DESIGN.md` (the Verdant scheme). Follow it when adding pages or components.
 - **Fonts:** Instrument Serif (display), Instrument Sans (UI and body) load from Google Fonts in each page's `<head>`. To swap them, change that link and the `--font-display` / `--font-body` / `--font-mono` tokens in `css/styles.css`.
 - **Colors and spacing:** edit the tokens in `:root` at the top of `css/styles.css`.
-- **Navbar and footer:** these are duplicated in each HTML file. Keep them in sync when editing, and move `aria-current="page"` to the current page's nav link on any new page.
+- **Header and footer:** these are duplicated in each HTML file. Keep them in sync when editing, and move `aria-current="page"` to the current page's header and footer links on any new page.
+- **Speakers:** add each confirmed speaker to `js/speakers.js` (the fields are described at the top of the file). The Speakers page and the home page draw their cards from that list, and show a "Lineup forthcoming" notice while it's empty.
 
 ## Unlinked pages — don't forget these
 

@@ -2344,7 +2344,6 @@ ol {
   }
 
   .form-layout__aside {
-    order: -1;
     max-width: 680px;
   }
 }
