@@ -40,7 +40,7 @@ To remove the extra checkout later, run `git worktree remove ../pathways-origina
   - every text element passes WCAG AA contrast (checked automatically)
 
 **Home (`index.html`)** has this section order:
-1. Hero: title, lead, Register, and a "paths" figure showing six careers from one starting point.
+1. Hero: centred title, lead and Register, with a wide stock photo beneath (see Images).
 2. Event strip: date, venue, the day's hours, and a countdown.
 3. What we do, with a short facts list.
 4. Six careers covered.
@@ -126,8 +126,12 @@ Each folder has 21 PNGs with matching names (`{page}-{desktop|tablet|mobile}.png
 
 ## Images
 
-- **No new images were added and no licensed images are used.** Stock photos couldn't be sourced and licence-checked from here.
-- The local Pexels photo already in `images/` (Werner Pfennig, #6949979) was **not** used.
+- **Home hero photo:** Werner Pfennig, [Pexels #6949979](https://www.pexels.com/photo/6949979/), under the [Pexels License](https://www.pexels.com/license/). It's free for commercial use with no attribution required, and modification is allowed.
+  - It was already in the project as `pexels-werner-pfennig-6949979.jpg`.
+  - Cropped to 3:2 and exported as `images/hero-{800,1600,2400}.webp`. It's shown at 2:1 on desktop and 4:3 on phones.
+  - It is a generic conference scene, **not this event and not a healthcare setting**. The alt text describes only what's in it. Replace it with your own event photos when you have them.
+  - The licence and source are recorded in a comment above the `<img>`.
+- No other stock images are used.
 - Two art-directed slots are left as commented `TODO(image)` blocks, ready to uncomment:
   - Home, "What to expect": `images/photo-panel-{800,1600,2400}.webp`, 21:9. Ideally a real panel or Q&A moment from this event.
   - About, below the intro: `images/photo-about-{800,1600,2400}.webp`, 21:9. Students in a healthcare or learning setting.

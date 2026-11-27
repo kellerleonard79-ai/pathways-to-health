@@ -326,28 +326,6 @@
   }
 
   // ==========================================================================
-  // Hero paths: move the gold route from career to career
-  // ==========================================================================
-  const routes = document.querySelectorAll(".paths__routes path");
-  const careers = document.querySelectorAll(".paths__labels li");
-  const nodes = document.querySelectorAll(".paths__nodes path");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  if (routes.length > 1) {
-    let active = 0;
-
-    setInterval(() => {
-      if (reduceMotion.matches || document.hidden) return;
-      active = (active + 1) % routes.length;
-      routes.forEach((route, i) => route.classList.toggle("is-active", i === active));
-      careers.forEach((career, i) => career.classList.toggle("is-active", i === active));
-      nodes.forEach((node) => {
-        node.classList.toggle("is-active", node.dataset.routes.split(" ").includes(String(active)));
-      });
-    }, 2400);
-  }
-
-  // ==========================================================================
   // Countdown to the conference, in whole calendar days in the visitor's
   // local time (midnight to midnight, so a DST change can't make it off by
   // one). It refreshes itself at the next local midnight. An empty

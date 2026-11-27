@@ -57,66 +57,29 @@
     <!-- ===== 1. Hero ===== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
-        <div class="hero__grid">
-          <div class="hero__copy">
-            <p class="eyebrow">Student-run pre-health conference · Pensacola, Florida</p>
-            <h1 class="display-xl hero__title" id="hero-title">Pathways <span>to <em>Health</em></span></h1>
-            <p class="lead">A Pre-Health Conference for the Next Generation of Healthcare Leaders.</p>
-            <p class="hero__text">One day of keynotes, panels, and real conversations with doctors, nurses, researchers, and public health professionals.</p>
-            <div class="actions">
-              <a class="btn btn--primary btn--lg" href="register.html">Register</a>
-              <a class="text-link" href="about.html">Learn about the conference <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
+        <div class="hero__copy">
+          <p class="eyebrow">Student-run pre-health conference · Pensacola, Florida</p>
+          <h1 class="display-xl hero__title" id="hero-title">Pathways to <em>Health</em></h1>
+          <p class="lead">A Pre-Health Conference for the Next Generation of Healthcare Leaders.</p>
+          <p class="hero__text">One day of keynotes, panels, and real conversations with doctors, nurses, researchers, and public health professionals.</p>
+          <div class="actions">
+            <a class="btn btn--primary btn--lg" href="register.html">Register</a>
+            <a class="text-link" href="about.html">Learn about the conference <span class="arrow" aria-hidden="true">→</span></a>
           </div>
-
-          <!-- Hero visual: one starting point branching into the six careers covered.
-               The gold route cycles through them (js/main.js). The labels are in the same
-               order as .paths__routes; --y is each branch end's height in the 240-unit art. -->
-          <figure class="hero__figure">
-            <div class="hero__paths">
-              <svg class="paths" viewBox="0 0 600 240" preserveAspectRatio="none" focusable="false" aria-hidden="true">
-                <g class="paths__lines">
-                  <path d="M0,120 H160"/>
-                  <path d="M160,120 C230,120 250,40 320,40"/>
-                  <path d="M160,120 H320"/>
-                  <path d="M160,120 C230,120 250,200 320,200"/>
-                  <path d="M320,40 C390,40 410,20 480,20 H600"/>
-                  <path d="M320,40 C390,40 410,60 480,60 H600"/>
-                  <path d="M320,120 C390,120 410,100 480,100 H600"/>
-                  <path d="M320,120 C390,120 410,140 480,140 H600"/>
-                  <path d="M320,200 C390,200 410,180 480,180 H600"/>
-                  <path d="M320,200 C390,200 410,220 480,220 H600"/>
-                </g>
-                <path class="paths__trunk" d="M0,120 H160"/>
-                <g class="paths__routes">
-                  <path class="is-active" d="M160,120 C230,120 250,40 320,40 C390,40 410,20 480,20 H600"/>
-                  <path d="M160,120 C230,120 250,40 320,40 C390,40 410,60 480,60 H600"/>
-                  <path d="M160,120 H320 C390,120 410,100 480,100 H600"/>
-                  <path d="M160,120 H320 C390,120 410,140 480,140 H600"/>
-                  <path d="M160,120 C230,120 250,200 320,200 C390,200 410,180 480,180 H600"/>
-                  <path d="M160,120 C230,120 250,200 320,200 C390,200 410,220 480,220 H600"/>
-                </g>
-                <!-- data-routes: the .paths__routes (by position) that pass through each dot -->
-                <g class="paths__nodes">
-                  <path class="is-active" data-routes="0 1 2 3 4 5" d="M0,120 h0"/>
-                  <path class="is-active" data-routes="0 1 2 3 4 5" d="M160,120 h0"/>
-                  <path class="is-active" data-routes="0 1" d="M320,40 h0"/>
-                  <path data-routes="2 3" d="M320,120 h0"/>
-                  <path data-routes="4 5" d="M320,200 h0"/>
-                </g>
-              </svg>
-              <ul class="paths__labels" aria-label="Careers covered">
-                <li class="is-active" style="--y: 20">Medicine</li>
-                <li style="--y: 60">Nursing</li>
-                <li style="--y: 100">Public Health</li>
-                <li style="--y: 140">Research</li>
-                <li style="--y: 180">Pharmacy</li>
-                <li style="--y: 220">Dentistry</li>
-              </ul>
-            </div>
-            <figcaption><strong>One starting point, six careers.</strong> <span>The fields covered on February 6.</span></figcaption>
-          </figure>
         </div>
+
+        <!-- Stock photo: Werner Pfennig, Pexels #6949979 (Pexels License: free to use,
+             no attribution required). Not taken at this event. Cropped to 3:2 from
+             pexels-werner-pfennig-6949979.jpg; swap in your own event photos when you have them. -->
+        <figure class="hero__media">
+          <img
+            src="images/hero-1600.webp"
+            srcset="images/hero-800.webp 800w, images/hero-1600.webp 1600w, images/hero-2400.webp 2400w"
+            sizes="(min-width: 1280px) 1200px, calc(100vw - 2 * var(--gutter))"
+            width="1600" height="1067"
+            alt="A speaker at a podium talks to a seated audience in a conference room."
+            fetchpriority="high">
+        </figure>
 
         <dl class="event-strip">
           <div class="event-strip__item">
