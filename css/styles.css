@@ -766,9 +766,13 @@ ol {
       visibility var(--duration);
   }
 
+  /* Visible at once on open (so focus can move in); fades out on close */
   .nav.is-open {
     opacity: 1;
     visibility: visible;
+    transition:
+      opacity var(--duration) var(--ease),
+      visibility 0s;
   }
 
   .nav__list {

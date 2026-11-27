@@ -14,8 +14,10 @@
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
     if (open) {
+      // Wait a frame: the panel is still visibility:hidden (so unfocusable)
+      // until the class change has been applied
       const first = nav.querySelector("a");
-      if (first) first.focus();
+      if (first) requestAnimationFrame(() => first.focus());
     } else if (restoreFocus) {
       toggle.focus();
     }
