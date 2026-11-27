@@ -39,19 +39,20 @@ To remove the extra checkout later, run `git worktree remove ../pathways-origina
   - minimum 44px touch targets
   - every text element passes WCAG AA contrast (checked automatically)
 
-**Home (`index.html`)** has this section order:
-1. Hero: centred title, lead and Register, with a wide stock photo beneath (see Images).
-2. Event strip: date, venue, the day's hours, and a countdown.
-3. What we do, with a short facts list.
-4. Six careers covered.
-5. What to expect. Times and titles are taken from the schedule word for word.
-6. Speakers: a "lineup forthcoming" notice until speakers are added.
-7. Schedule preview.
-8. Why it matters: the existing quote with no named attribution, plus figures derived from the schedule (6 fields, 2 panels, 1 keynote, 8–4).
-9. Essential info, linking to the FAQ.
-10. Closing call to action.
+**Home (`index.html`)** is condensed to four blocks. It's about 3,500px tall on desktop, down from about 8,100px.
+1. Hero: centred title, lead and Register, with a wide stock photo beneath (see Images). Below it, the event strip: date, venue, the day's hours, and a countdown.
+2. The conference: one short paragraph made from the existing "What we do" copy, the six fields as tags, and the full agenda beside it. Titles and times match the schedule word for word. A link goes to the full schedule.
+3. Good to know: four one-line answers (where, what to wear, parents, speakers), plus a link to the FAQ.
+4. Register: the green band, with the existing guiding question as its headline (no named attribution).
 
-The duplicated copy and the Harvard "modeled after" line are gone from the home page. The line is still on About.
+Removed from the home page, with nothing invented in their place:
+- The six career descriptions. These existed only on the home page, so they're now only in git history (commit `9cd1ccd`).
+- The separate "What to expect" and schedule-preview sections, now merged into the agenda.
+- The speakers section, now one line under "Good to know". When speakers are confirmed, they appear on the Speakers page.
+- The "Why it matters" mission and figures. The mission is on About.
+- The facts list.
+
+The Harvard "modeled after" line is still on About.
 
 **About** has these sections:
 - page intro
@@ -116,7 +117,7 @@ Each folder has 21 PNGs with matching names (`{page}-{desktop|tablet|mobile}.png
    - There's also no stated retention or deletion policy.
    - The wording is unchanged pending your call.
 5. **Schedule and content inconsistencies (not silently fixed).**
-   - The schedule says "Catered lunch" but `plan.md:107` says lunch is undecided. On the home page I wrote "lunch break at noon" so it doesn't promise food. The schedule page is unchanged.
+   - The schedule says "Catered lunch" but `plan.md:107` says lunch is undecided. The home agenda says "Lunch Break" (the schedule's own title for that slot), so it doesn't promise food. The schedule page is unchanged.
    - There's no end time: closing remarks start at 4:00 PM. The site says "8–4 check-in to closing remarks" rather than inventing an end time.
    - The Ask deadline (Jan 18, 2027) may fall before speakers are announced, so students may have to ask without knowing who's speaking.
    - The Grade field offers "Other", but the FAQ says high school and college students. Both are fine together, but worth a look.
@@ -132,8 +133,7 @@ Each folder has 21 PNGs with matching names (`{page}-{desktop|tablet|mobile}.png
   - It is a generic conference scene, **not this event and not a healthcare setting**. The alt text describes only what's in it. Replace it with your own event photos when you have them.
   - The licence and source are recorded in a comment above the `<img>`.
 - No other stock images are used.
-- Two art-directed slots are left as commented `TODO(image)` blocks, ready to uncomment:
-  - Home, "What to expect": `images/photo-panel-{800,1600,2400}.webp`, 21:9. Ideally a real panel or Q&A moment from this event.
+- One art-directed slot is left as a commented `TODO(image)` block, ready to uncomment:
   - About, below the intro: `images/photo-about-{800,1600,2400}.webp`, 21:9. Students in a healthcare or learning setting.
 - How to source them:
   - Your own event photos are best (with photo consent for minors).

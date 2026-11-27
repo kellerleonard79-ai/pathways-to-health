@@ -142,14 +142,12 @@ for (const count of [1, 3, 8]) {
   assert.equal(await p.$$eval(".speakers > li", (l) => l.length), count);
   assert.equal(await p.isHidden("[data-speakers-empty]"), true);
   if (count === 3 && OUT) await p.screenshot({ path: `${OUT}/test-speakers-3.png`, fullPage: true });
-  await p.goto(`${NEW}/index.html`, { waitUntil: "networkidle" });
-  assert.equal(await p.$$eval("#speakers .speakers > li", (l) => l.length), Math.min(count, 3));
   await c.close();
 }
 await page.goto(`${NEW}/speakers.html`);
 assert.equal(await page.isVisible("[data-speakers-empty]"), true);
 assert.equal(await page.isHidden("[data-speakers-list]"), true);
-ok("1, 3 and 8 speakers render (home shows the first 3); with the real, empty list the notice shows");
+ok("1, 3 and 8 speakers render on the Speakers page; with the real, empty list the notice shows");
 
 // ---- Contrast of every text node against its effective background ----
 console.log("Contrast");
