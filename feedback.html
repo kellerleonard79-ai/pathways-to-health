@@ -25,110 +25,119 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- NOTE: This page is intentionally unlinked. It is reachable only by URL (/feedback.html). See README.md, "Unlinked pages". -->
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== Navbar ===== -->
+  <!-- ===== Header: the same on every page. Edit it in all seven files, and move
+       aria-current="page" to the current page's link. ===== -->
   <header class="site-header">
-    <nav class="container nav" aria-label="Main">
+    <div class="container site-header__inner">
       <a class="brand" href="index.html">
-        <img src="images/logo-96.png" alt="Pathways to Health" width="44" height="44">
+        <img src="images/logo-96.png" alt="" width="42" height="42">
+        <span class="brand__text">
+          <span class="brand__name">Pathways to Health</span>
+          <span class="brand__meta">Pre-Health Conference</span>
+        </span>
       </a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <span></span><span></span>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav__toggle-label">Menu</span>
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
       </button>
-      <div class="nav__links" id="nav-links">
-        <ul class="nav__main">
-          <li><a class="link" href="index.html">Home</a></li>
-          <li><a class="link" href="about.html">About</a></li>
-          <li><a class="link" href="speakers.html">Speakers</a></li>
-          <li><a class="link" href="schedule.html">Schedule</a></li>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="about.html">About</a></li>
+          <li><a class="nav__link" href="speakers.html">Speakers</a></li>
+          <li><a class="nav__link" href="schedule.html">Schedule</a></li>
+          <li><a class="nav__link" href="about.html#faq">FAQ</a></li>
         </ul>
-        <ul class="nav__end">
-          <li><a class="btn btn--primary" href="register.html">Register</a></li>
-        </ul>
-      </div>
-    </nav>
+        <p class="nav__date"><time datetime="2027-02-06">Feb 6, 2027</time></p>
+        <a class="btn btn--primary nav__cta" href="register.html">Register</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="page-header">
-      <div class="container">
-        <span class="eyebrow">After the conference</span>
-        <h1 class="display">Feedback</h1>
-        <div class="dot-rule" aria-hidden="true"></div>
-        <p class="page-header__details"><time datetime="2027-02-06">February 6, 2027</time><span>Pensacola High School</span></p>
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container page-header__grid">
+        <div class="page-header__title">
+          <p class="eyebrow">After the conference</p>
+          <h1 class="display" id="page-title">Feedback</h1>
+          <div class="dot-rule" aria-hidden="true"></div>
+        </div>
+        <div class="page-header__aside">
+          <p class="lead">Tell us how the day went.</p>
+          <p class="page-header__meta"><time datetime="2027-02-06">February 6, 2027</time><span>Pensacola High School</span></p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--flush">
-      <div class="container">
-        <!-- Feedback. Posts to the Supabase "feedback" Edge Function, set up
-             like the registration form; see README, "Registration backend".
-             method="post" is a fallback: if js/main.js doesn't run, the browser's own
-             submit sends a POST instead of putting the answers in the page address. -->
-        <form class="register" method="post" data-endpoint="https://qsozyqnofuchttyigqhp.supabase.co/functions/v1/feedback" data-key="sb_publishable_E7BUFubj4NgjQLLe2GDYeg_RGMzfdkv" novalidate>
-          <p class="register__intro small">Tell us how the day went. It takes a minute, and it shapes next year's conference. Only the rating is required.</p>
+    <section class="section" aria-label="Feedback form">
+      <div class="container form-layout">
+        <div class="form-layout__main">
+          <!-- Feedback. Posts to the Supabase "feedback" Edge Function, set up
+               like the registration form; see README, "Registration backend".
+               method="post" is a fallback: if js/main.js doesn't run, the browser's own
+               submit sends a POST instead of putting the answers in the page address. -->
+          <form class="register" method="post" data-endpoint="https://qsozyqnofuchttyigqhp.supabase.co/functions/v1/feedback" data-key="sb_publishable_E7BUFubj4NgjQLLe2GDYeg_RGMzfdkv" novalidate>
+            <p class="register__intro small">Tell us how the day went. It takes a minute, and it shapes next year's conference. Only the rating is required.</p>
 
-          <fieldset class="register__group">
-            <legend class="h2">The day</legend>
-            <div class="field-row">
-              <div class="field">
-                <label for="fb-rating">How would you rate it? <span class="field__req" aria-hidden="true">*</span></label>
-                <select class="input" id="fb-rating" name="rating" required>
-                  <option value="">Choose one</option>
-                  <option value="5">5 · Excellent</option>
-                  <option value="4">4 · Good</option>
-                  <option value="3">3 · Okay</option>
-                  <option value="2">2 · Not great</option>
-                  <option value="1">1 · Poor</option>
-                </select>
+            <fieldset class="register__group">
+              <legend><span class="register__group-title">The day</span></legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fb-rating">How would you rate it? <span class="field__req" aria-hidden="true">*</span></label>
+                  <select class="input" id="fb-rating" name="rating" required data-error-missing="Choose a rating.">
+                    <option value="">Choose one</option>
+                    <option value="5">5 · Excellent</option>
+                    <option value="4">4 · Good</option>
+                    <option value="3">3 · Okay</option>
+                    <option value="2">2 · Not great</option>
+                    <option value="1">1 · Poor</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fb-role">I came as</label>
+                  <select class="input" id="fb-role" name="role">
+                    <option value="">Choose one</option>
+                    <option value="student">A student</option>
+                    <option value="parent">A parent or guardian</option>
+                    <option value="speaker">A speaker</option>
+                    <option value="teacher">A teacher</option>
+                    <option value="other">Something else</option>
+                  </select>
+                </div>
               </div>
               <div class="field">
-                <label for="fb-role">I came as</label>
-                <select class="input" id="fb-role" name="role">
-                  <option value="">Choose one</option>
-                  <option value="student">A student</option>
-                  <option value="parent">A parent or guardian</option>
-                  <option value="speaker">A speaker</option>
-                  <option value="teacher">A teacher</option>
-                  <option value="other">Something else</option>
-                </select>
+                <label for="fb-useful">What was most useful?</label>
+                <textarea class="input" id="fb-useful" name="most_useful" rows="4" maxlength="2000"></textarea>
               </div>
-            </div>
-            <div class="field">
-              <label for="fb-useful">What was most useful?</label>
-              <textarea class="input" id="fb-useful" name="most_useful" rows="4" maxlength="2000"></textarea>
-            </div>
-            <div class="field">
-              <label for="fb-change">What should we change next time?</label>
-              <textarea class="input" id="fb-change" name="change" rows="4" maxlength="2000"></textarea>
-            </div>
-          </fieldset>
+              <div class="field">
+                <label for="fb-change">What should we change next time?</label>
+                <textarea class="input" id="fb-change" name="change" rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
 
-          <fieldset class="register__group">
-            <legend class="h2">Want a reply?</legend>
-            <div class="field">
-              <label for="fb-email">Email</label>
-              <input class="input" id="fb-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="fb-email-hint">
-              <p class="field__hint small" id="fb-email-hint">Only if you'd like us to get back to you. Leave it blank to stay anonymous.</p>
+            <fieldset class="register__group">
+              <legend><span class="register__group-title">Want a reply?</span></legend>
+              <div class="field">
+                <label for="fb-email">Email <span class="field__optional">(optional)</span></label>
+                <input class="input" id="fb-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="fb-email-hint" data-error-invalid="Enter an email address like name@example.com, or leave it blank.">
+                <p class="field__hint" id="fb-email-hint">Only if you'd like us to get back to you. Leave it blank to stay anonymous.</p>
+              </div>
+            </fieldset>
+
+            <!-- Honeypot: hidden from people, filled in by bots. The server ignores any submission that has it. -->
+            <div class="register__trap" aria-hidden="true">
+              <label for="fb-company">Company</label>
+              <input id="fb-company" name="company" type="text" tabindex="-1" autocomplete="off">
             </div>
-          </fieldset>
 
-          <!-- Honeypot: hidden from people, filled in by bots. The server ignores any submission that has it. -->
-          <div class="register__trap" aria-hidden="true">
-            <label for="fb-company">Company</label>
-            <input id="fb-company" name="company" type="text" tabindex="-1" autocomplete="off">
-          </div>
+            <div class="register__submit">
+              <button class="btn btn--primary btn--lg" type="submit">Send feedback</button>
+              <p class="register__status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
 
-          <div class="register__submit">
-            <button class="btn btn--primary btn--lg" type="submit">Send feedback</button>
-            <p class="register__status small" role="status"></p>
-          </div>
-        </form>
-
-        <div class="register__done notice" tabindex="-1" hidden>
-          <div>
+          <div class="register__done notice" tabindex="-1" hidden>
             <h2 class="h2">Thanks for the feedback.</h2>
             <p>We read every response, and it goes straight into planning next year.</p>
           </div>
@@ -137,24 +146,56 @@
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
+  <!-- ===== Footer: the same on every page ===== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer__top">
-        <p class="footer__tagline">Pathways to Health</p>
-        <ul class="footer__links">
-          <li><a class="link" href="index.html">Home</a></li>
-          <li><a class="link" href="about.html">About</a></li>
-          <li><a class="link" href="speakers.html">Speakers</a></li>
-          <li><a class="link" href="schedule.html">Schedule</a></li>
-          <li><a class="link" href="register.html">Register</a></li>
-          <li><a class="link" href="ask.html">Ask a Question</a></li>
-        </ul>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="footer__wordmark" href="index.html">
+            <img src="images/logo-96.png" alt="" width="48" height="48" loading="lazy">
+            <span>Pathways to Health</span>
+          </a>
+          <p>A pre-health conference organized by students at Pensacola High School, for the next generation of healthcare leaders.</p>
+        </div>
+
+        <nav class="footer__col footer__col--nav" aria-label="Footer">
+          <h2 class="footer__heading">Conference</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="speakers.html">Speakers</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="about.html#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col footer__col--part">
+          <h2 class="footer__heading">Take part</h2>
+          <ul>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="ask.html">Ask a question</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col footer__col--venue">
+          <h2 class="footer__heading">Date and venue</h2>
+          <address>
+            <strong><time datetime="2027-02-06">Saturday, February 6, 2027</time></strong>
+            Pensacola High School<br>
+            500 West Maxwell Street<br>
+            Pensacola, FL 32501
+          </address>
+          <!-- TODO(contact): no real contact address is configured anywhere in the project.
+               Once there is one, add it here as
+               <a href="mailto:ADDRESS">ADDRESS</a>
+               and in the FAQ on about.html (see REDESIGN_NOTES.md, Flagged items). -->
+          <a class="btn btn--light" href="register.html">Register</a>
+        </div>
       </div>
+
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> Pathways to Health</p>
-        <!-- PLACEHOLDER: replace contact@example.com with the real contact email, here and in every file (see plan.md, D) -->
-        <p><a class="link" href="mailto:contact@example.com">contact@example.com</a></p>
+        <p class="footer__disclaimer">Pathways to Health is an independent, student-run event. It is not affiliated with, sponsored by, or endorsed by Harvard University or the Harvard Undergraduate World Pre-Health Conference.</p>
       </div>
     </div>
   </footer>

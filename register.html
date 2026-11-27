@@ -25,180 +25,240 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== Navbar ===== -->
+  <!-- ===== Header: the same on every page. Edit it in all seven files, and move
+       aria-current="page" to the current page's link. ===== -->
   <header class="site-header">
-    <nav class="container nav" aria-label="Main">
+    <div class="container site-header__inner">
       <a class="brand" href="index.html">
-        <img src="images/logo-96.png" alt="Pathways to Health" width="44" height="44">
+        <img src="images/logo-96.png" alt="" width="42" height="42">
+        <span class="brand__text">
+          <span class="brand__name">Pathways to Health</span>
+          <span class="brand__meta">Pre-Health Conference</span>
+        </span>
       </a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <span></span><span></span>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav__toggle-label">Menu</span>
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
       </button>
-      <div class="nav__links" id="nav-links">
-        <ul class="nav__main">
-          <li><a class="link" href="index.html">Home</a></li>
-          <li><a class="link" href="about.html">About</a></li>
-          <li><a class="link" href="speakers.html">Speakers</a></li>
-          <li><a class="link" href="schedule.html">Schedule</a></li>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="about.html">About</a></li>
+          <li><a class="nav__link" href="speakers.html">Speakers</a></li>
+          <li><a class="nav__link" href="schedule.html">Schedule</a></li>
+          <li><a class="nav__link" href="about.html#faq">FAQ</a></li>
         </ul>
-        <ul class="nav__end">
-          <li><a class="btn btn--primary" href="register.html" aria-current="page">Register</a></li>
-        </ul>
-      </div>
-    </nav>
+        <p class="nav__date"><time datetime="2027-02-06">Feb 6, 2027</time></p>
+        <a class="btn btn--primary nav__cta" href="register.html" aria-current="page">Register</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="page-header">
-      <div class="container">
-        <span class="eyebrow">Pathways to Health</span>
-        <h1 class="display">Register</h1>
-        <div class="dot-rule" aria-hidden="true"></div>
-        <p class="page-header__details"><time datetime="2027-02-06">February 6, 2027</time><span>Pensacola High School</span></p>
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container page-header__grid">
+        <div class="page-header__title">
+          <p class="eyebrow">Pathways to Health</p>
+          <h1 class="display" id="page-title">Register</h1>
+          <div class="dot-rule" aria-hidden="true"></div>
+        </div>
+        <div class="page-header__aside">
+          <p class="lead">Save your seat for a day with healthcare professionals.</p>
+          <p class="page-header__meta"><time datetime="2027-02-06">February 6, 2027</time><span>Pensacola High School</span></p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--flush">
-      <div class="container">
-        <!-- Registration. data-endpoint is the URL of the Supabase "register" Edge Function and
-             data-key is the project's publishable key (safe to publish); see README,
-             "Registration backend". Left empty, the form only pretends to submit.
-             method="post" is a fallback: if js/main.js doesn't run, the browser's own
-             submit sends a POST instead of putting the answers in the page address. -->
-        <form class="register" method="post" data-endpoint="https://qsozyqnofuchttyigqhp.supabase.co/functions/v1/register" data-key="sb_publishable_E7BUFubj4NgjQLLe2GDYeg_RGMzfdkv" novalidate>
-          <p class="register__intro small">Fields marked * are required.</p>
+    <section class="section" aria-label="Registration form">
+      <div class="container form-layout">
+        <div class="form-layout__main">
+          <!-- Registration. data-endpoint is the URL of the Supabase "register" Edge Function and
+               data-key is the project's publishable key (safe to publish); see README,
+               "Registration backend". Left empty, the form only pretends to submit.
+               method="post" is a fallback: if js/main.js doesn't run, the browser's own
+               submit sends a POST instead of putting the answers in the page address.
+               Field names are the payload the function expects; don't rename them.
+               data-error-* attributes are the inline messages js/main.js shows. -->
+          <form class="register" method="post" data-endpoint="https://qsozyqnofuchttyigqhp.supabase.co/functions/v1/register" data-key="sb_publishable_E7BUFubj4NgjQLLe2GDYeg_RGMzfdkv" novalidate>
+            <p class="register__intro small">Fields marked <span class="field__req" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
 
-          <fieldset class="register__group">
-            <legend class="h2">About you</legend>
-            <div class="field">
-              <label for="reg-name">Full name <span class="field__req" aria-hidden="true">*</span></label>
-              <input class="input" id="reg-name" name="name" type="text" autocomplete="name" maxlength="120" required>
-            </div>
-            <div class="field-row">
+            <fieldset class="register__group">
+              <legend><span class="register__step">Section 1 of 5</span><span class="register__group-title">Personal information</span></legend>
               <div class="field">
-                <label for="reg-email">Email <span class="field__req" aria-hidden="true">*</span></label>
-                <input class="input" id="reg-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-              </div>
-              <div class="field">
-                <label for="reg-phone">Phone <span class="field__req" aria-hidden="true">*</span></label>
-                <input class="input" id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="7" maxlength="30" required>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="register__group">
-            <legend class="h2">School</legend>
-            <div class="field-row">
-              <div class="field">
-                <label for="reg-school">School name <span class="field__req" aria-hidden="true">*</span></label>
-                <input class="input" id="reg-school" name="school" type="text" autocomplete="organization" maxlength="150" required>
-              </div>
-              <div class="field">
-                <label for="reg-grade">Grade <span class="field__req" aria-hidden="true">*</span></label>
-                <select class="input" id="reg-grade" name="grade" required>
-                  <option value="">Choose one</option>
-                  <option value="9">9th grade</option>
-                  <option value="10">10th grade</option>
-                  <option value="11">11th grade</option>
-                  <option value="12">12th grade</option>
-                  <option value="college">College</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="register__group">
-            <legend class="h2">Career interests</legend>
-            <p class="field__hint small">Pick any that interest you.</p>
-            <ul class="checks">
-              <li><label class="check"><input type="checkbox" name="interests" value="Medicine"> Medicine</label></li>
-              <li><label class="check"><input type="checkbox" name="interests" value="Nursing"> Nursing</label></li>
-              <li><label class="check"><input type="checkbox" name="interests" value="Public Health"> Public Health</label></li>
-              <li><label class="check"><input type="checkbox" name="interests" value="Research"> Research</label></li>
-              <li><label class="check"><input type="checkbox" name="interests" value="Pharmacy"> Pharmacy</label></li>
-              <li><label class="check"><input type="checkbox" name="interests" value="Dentistry"> Dentistry</label></li>
-              <li><label class="check"><input type="checkbox" name="interests" value="Not sure yet"> Not sure yet</label></li>
-            </ul>
-          </fieldset>
-
-          <fieldset class="register__group">
-            <legend class="h2">Parent or guardian</legend>
-            <label class="check"><input type="checkbox" name="is_minor" value="true" data-minor-toggle aria-controls="reg-parent"> I am under 18</label>
-            <div class="register__parent" id="reg-parent" hidden>
-              <p class="field__hint small">We'll copy your parent or guardian on the confirmation email.</p>
-              <div class="field">
-                <label for="reg-parent-name">Parent or guardian name <span class="field__req" aria-hidden="true">*</span></label>
-                <input class="input" id="reg-parent-name" name="parent_name" type="text" maxlength="120" required disabled>
+                <label for="reg-name">Full name <span class="field__req" aria-hidden="true">*</span></label>
+                <input class="input" id="reg-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required data-error-missing="Enter your full name.">
               </div>
               <div class="field-row">
                 <div class="field">
-                  <label for="reg-parent-email">Parent or guardian email <span class="field__req" aria-hidden="true">*</span></label>
-                  <input class="input" id="reg-parent-email" name="parent_email" type="email" maxlength="254" required disabled>
+                  <label for="reg-email">Email <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="input" id="reg-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" required data-error-missing="Enter your email address." data-error-invalid="Enter an email address like name@example.com.">
                 </div>
                 <div class="field">
-                  <label for="reg-parent-phone">Parent or guardian phone <span class="field__req" aria-hidden="true">*</span></label>
-                  <input class="input" id="reg-parent-phone" name="parent_phone" type="tel" inputmode="tel" minlength="7" maxlength="30" required disabled>
+                  <label for="reg-phone">Phone <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="input" id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="7" maxlength="30" required aria-describedby="reg-phone-hint" data-error-missing="Enter your phone number." data-error-invalid="Enter your full phone number, including the area code.">
+                  <p class="field__hint" id="reg-phone-hint">Used only to contact you about the conference.</p>
                 </div>
               </div>
+            </fieldset>
+
+            <fieldset class="register__group">
+              <legend><span class="register__step">Section 2 of 5</span><span class="register__group-title">School information</span></legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="reg-school">School name <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="input" id="reg-school" name="school" type="text" autocomplete="organization" autocapitalize="words" maxlength="150" required data-error-missing="Enter the name of your school.">
+                </div>
+                <div class="field">
+                  <label for="reg-grade">Grade <span class="field__req" aria-hidden="true">*</span></label>
+                  <select class="input" id="reg-grade" name="grade" required data-error-missing="Choose your grade.">
+                    <option value="">Choose one</option>
+                    <option value="9">9th grade</option>
+                    <option value="10">10th grade</option>
+                    <option value="11">11th grade</option>
+                    <option value="12">12th grade</option>
+                    <option value="college">College</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="register__group" aria-describedby="reg-interests-hint">
+              <legend><span class="register__step">Section 3 of 5</span><span class="register__group-title">Career interests <span class="field__optional">(optional)</span></span></legend>
+              <p class="field__hint" id="reg-interests-hint">Pick any that interest you.</p>
+              <ul class="checks">
+                <li><label class="check"><input type="checkbox" name="interests" value="Medicine"> Medicine</label></li>
+                <li><label class="check"><input type="checkbox" name="interests" value="Nursing"> Nursing</label></li>
+                <li><label class="check"><input type="checkbox" name="interests" value="Public Health"> Public Health</label></li>
+                <li><label class="check"><input type="checkbox" name="interests" value="Research"> Research</label></li>
+                <li><label class="check"><input type="checkbox" name="interests" value="Pharmacy"> Pharmacy</label></li>
+                <li><label class="check"><input type="checkbox" name="interests" value="Dentistry"> Dentistry</label></li>
+                <li><label class="check"><input type="checkbox" name="interests" value="Not sure yet"> Not sure yet</label></li>
+              </ul>
+            </fieldset>
+
+            <fieldset class="register__group">
+              <legend><span class="register__step">Section 4 of 5</span><span class="register__group-title">Parent or guardian</span></legend>
+              <p class="field__hint" id="reg-minor-hint">Only needed if you're under 18.</p>
+              <label class="check check--solo"><input type="checkbox" name="is_minor" value="true" data-minor-toggle aria-controls="reg-parent" aria-describedby="reg-minor-hint"> I am under 18</label>
+              <div class="register__parent" id="reg-parent" hidden>
+                <p class="field__hint">Because you're under 18, we need a parent or guardian's details. We'll copy them on your confirmation email and contact them only about the conference.</p>
+                <div class="field">
+                  <label for="reg-parent-name">Parent or guardian name <span class="field__req" aria-hidden="true">*</span></label>
+                  <input class="input" id="reg-parent-name" name="parent_name" type="text" autocapitalize="words" maxlength="120" required disabled data-error-missing="Enter your parent or guardian's name.">
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="reg-parent-email">Parent or guardian email <span class="field__req" aria-hidden="true">*</span></label>
+                    <input class="input" id="reg-parent-email" name="parent_email" type="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required disabled data-error-missing="Enter your parent or guardian's email." data-error-invalid="Enter an email address like name@example.com.">
+                  </div>
+                  <div class="field">
+                    <label for="reg-parent-phone">Parent or guardian phone <span class="field__req" aria-hidden="true">*</span></label>
+                    <input class="input" id="reg-parent-phone" name="parent_phone" type="tel" inputmode="tel" minlength="7" maxlength="30" required disabled data-error-missing="Enter your parent or guardian's phone number." data-error-invalid="Enter their full phone number, including the area code.">
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="register__group">
+              <legend><span class="register__step">Section 5 of 5</span><span class="register__group-title">Anything we should know? <span class="field__optional">(optional)</span></span></legend>
+              <div class="field">
+                <label for="reg-dietary">Dietary needs</label>
+                <textarea class="input" id="reg-dietary" name="dietary" rows="3" maxlength="1000" placeholder="Allergies, vegetarian, halal…"></textarea>
+              </div>
+              <div class="field">
+                <label for="reg-access">Accessibility needs</label>
+                <textarea class="input" id="reg-access" name="accessibility" rows="3" maxlength="1000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- Honeypot: hidden from people, filled in by bots. The server ignores any submission that has it. -->
+            <div class="register__trap" aria-hidden="true">
+              <label for="reg-company">Company</label>
+              <input id="reg-company" name="company" type="text" tabindex="-1" autocomplete="off">
             </div>
-          </fieldset>
 
-          <fieldset class="register__group">
-            <legend class="h2">Anything we should know?</legend>
-            <div class="field">
-              <label for="reg-dietary">Dietary needs</label>
-              <textarea class="input" id="reg-dietary" name="dietary" rows="3" maxlength="1000" placeholder="Allergies, vegetarian, halal…"></textarea>
+            <div class="register__submit">
+              <p class="register__privacy fine">We use your details only to organize the conference and to contact you, and your parent or guardian, about it. We don't share them with anyone else.</p>
+              <button class="btn btn--primary btn--lg" type="submit">Register</button>
+              <p class="register__status" role="status" aria-live="polite"></p>
             </div>
-            <div class="field">
-              <label for="reg-access">Accessibility needs</label>
-              <textarea class="input" id="reg-access" name="accessibility" rows="3" maxlength="1000"></textarea>
-            </div>
-          </fieldset>
+          </form>
 
-          <!-- Honeypot: hidden from people, filled in by bots. The server ignores any submission that has it. -->
-          <div class="register__trap" aria-hidden="true">
-            <label for="reg-company">Company</label>
-            <input id="reg-company" name="company" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="register__submit">
-            <p class="register__privacy small">We use your details only to organize the conference and to contact you, and your parent or guardian, about it. We don't share them with anyone else.</p>
-            <button class="btn btn--primary btn--lg" type="submit">Register</button>
-            <p class="register__status small" role="status"></p>
-          </div>
-        </form>
-
-        <div class="register__done notice" tabindex="-1" hidden>
-          <div>
+          <div class="register__done notice" tabindex="-1" hidden>
             <h2 class="h2">You're registered.</h2>
             <!-- The first line shows only when the server says a confirmation email went out -->
             <p data-done-emailed hidden>We've sent a confirmation to <strong data-done-email></strong>.</p>
             <p>See you on February 6 at Pensacola High School.</p>
+            <div class="actions">
+              <a class="text-link" href="schedule.html">See the schedule <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
+
+        <aside class="form-layout__aside panel" aria-labelledby="reg-aside-title">
+          <h2 class="panel__title" id="reg-aside-title">Event details</h2>
+          <dl>
+            <div><dt>Date</dt><dd><time datetime="2027-02-06">Saturday, February 6, 2027</time></dd></div>
+            <div><dt>Venue</dt><dd>Pensacola High School<br>500 West Maxwell Street, Pensacola, FL 32501</dd></div>
+            <div><dt>Check-in</dt><dd>Opens at <time datetime="08:00">8:00 AM</time></dd></div>
+            <div><dt>Dress</dt><dd>Business casual</dd></div>
+          </dl>
+          <p class="fine panel__note">After you register, you'll see a confirmation on this page. If a confirmation email goes out, it's sent to the address you give, with your parent or guardian copied if you're under 18.</p>
+        </aside>
       </div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
+  <!-- ===== Footer: the same on every page ===== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer__top">
-        <p class="footer__tagline">Pathways to Health</p>
-        <ul class="footer__links">
-          <li><a class="link" href="index.html">Home</a></li>
-          <li><a class="link" href="about.html">About</a></li>
-          <li><a class="link" href="speakers.html">Speakers</a></li>
-          <li><a class="link" href="schedule.html">Schedule</a></li>
-          <li><a class="link" href="register.html" aria-current="page">Register</a></li>
-          <li><a class="link" href="ask.html">Ask a Question</a></li>
-        </ul>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="footer__wordmark" href="index.html">
+            <img src="images/logo-96.png" alt="" width="48" height="48" loading="lazy">
+            <span>Pathways to Health</span>
+          </a>
+          <p>A pre-health conference organized by students at Pensacola High School, for the next generation of healthcare leaders.</p>
+        </div>
+
+        <nav class="footer__col footer__col--nav" aria-label="Footer">
+          <h2 class="footer__heading">Conference</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="speakers.html">Speakers</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="about.html#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col footer__col--part">
+          <h2 class="footer__heading">Take part</h2>
+          <ul>
+            <li><a href="register.html" aria-current="page">Register</a></li>
+            <li><a href="ask.html">Ask a question</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col footer__col--venue">
+          <h2 class="footer__heading">Date and venue</h2>
+          <address>
+            <strong><time datetime="2027-02-06">Saturday, February 6, 2027</time></strong>
+            Pensacola High School<br>
+            500 West Maxwell Street<br>
+            Pensacola, FL 32501
+          </address>
+          <!-- TODO(contact): no real contact address is configured anywhere in the project.
+               Once there is one, add it here as
+               <a href="mailto:ADDRESS">ADDRESS</a>
+               and in the FAQ on about.html (see REDESIGN_NOTES.md, Flagged items). -->
+          <a class="btn btn--light" href="register.html">Register</a>
+        </div>
       </div>
+
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> Pathways to Health</p>
-        <!-- PLACEHOLDER: replace contact@example.com with the real contact email, here and in every file (see plan.md, D) -->
-        <p><a class="link" href="mailto:contact@example.com">contact@example.com</a></p>
+        <p class="footer__disclaimer">Pathways to Health is an independent, student-run event. It is not affiliated with, sponsored by, or endorsed by Harvard University or the Harvard Undergraduate World Pre-Health Conference.</p>
       </div>
     </div>
   </footer>
