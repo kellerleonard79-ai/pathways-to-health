@@ -23,7 +23,27 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header></header>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-current="page">
+        <img src="images/logo-96.png" alt="" width="42" height="42">
+        <span class="brand__name">Pathways to Health</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav__toggle-label">Menu</span>
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <!-- About and Speakers pages don't exist yet; point these at them once they're built -->
+          <li><a class="nav__link" href="#">About</a></li>
+          <li><a class="nav__link" href="#">Speakers</a></li>
+          <li><a class="nav__link" href="schedule.html">Schedule</a></li>
+        </ul>
+        <a class="btn btn--primary nav__cta" href="register.html">Register</a>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
     <!-- Hero -->
@@ -40,5 +60,7 @@
   </main>
 
   <footer></footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>
