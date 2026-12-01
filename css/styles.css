@@ -866,20 +866,84 @@ ol {
   outline-color: var(--surface);
 }
 
-/* Home header: transparent over the photo, white links, gold Register,
-   a thin divider at the hero's width. In the phone menu it goes back to the
-   standard white header. */
+/* Home header: pinned over the photo, white links, gold Register, a thin
+   divider at the hero's width. It has three states, set by js/main.js:
+   - at the top: fully clear, as the hero was designed;
+   - .is-scrolled (still over the hero): a scrim in the hero's own wash
+     colour fades in behind it, so hero text slides under and dissolves
+     into it. js/main.js keeps the scrim clipped to the hero (--hero-left
+     is the hero's bottom edge in px), so it never spills onto the white
+     section below;
+   - .is-solid (hero gone): the standard white header.
+   The two backgrounds are separate layers so they can cross-fade.
+   In the phone menu it goes back to the standard white header. */
 .site-header--overlay {
-  position: absolute;
+  --scrim-fade: 72px; /* how far the scrim's soft edge reaches below the bar */
+  position: fixed;
   inset: 0 0 auto;
   background: transparent;
   border-bottom: 0;
   color: var(--surface);
+  transition: color var(--duration) var(--ease);
+}
+
+.site-header--overlay::before,
+.site-header--overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease);
+}
+
+/* The scrim: same rgb as the hero wash, solid enough behind the bar to
+   keep the links at 4.5:1 over any hero text, then easing out to clear */
+.site-header--overlay::before {
+  height: calc(var(--header-height) + var(--scrim-fade));
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 30, 19, 0.94) 0,
+    rgba(4, 30, 19, 0.86) var(--header-height),
+    rgba(4, 30, 19, 0.5) calc(var(--header-height) + var(--scrim-fade) * 0.45),
+    rgba(4, 30, 19, 0)
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 var(--header-height), transparent);
+  mask-image: linear-gradient(to bottom, #000 var(--header-height), transparent);
+  clip-path: inset(0 0 max(0px, calc(var(--header-height) + var(--scrim-fade) - var(--hero-left, 100vh))) 0);
+}
+
+/* The white bar: fully opaque, unlike the 97% header on the other pages */
+.site-header--overlay::after {
+  height: var(--header-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header--overlay.is-scrolled::before {
+  opacity: 1;
+}
+
+.site-header--overlay.is-solid::before {
+  opacity: 0;
+}
+
+.site-header--overlay.is-solid::after {
+  opacity: 1;
 }
 
 .site-header--overlay .site-header__inner {
   max-width: var(--container);
   border-bottom: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+  transition: border-color var(--duration) var(--ease);
+}
+
+/* Once the page moves, the divider would cut across text passing under it */
+.site-header--overlay.is-scrolled .site-header__inner {
+  border-bottom-color: transparent;
 }
 
 .site-header--overlay .brand,
@@ -888,16 +952,24 @@ ol {
 }
 
 @media (min-width: 900px) {
-  .site-header--overlay .nav__cta {
+  .site-header--overlay:not(.is-solid) .nav__cta {
     border-color: var(--accent);
     background: var(--accent);
     color: var(--primary);
   }
 
-  .site-header--overlay .nav__cta:hover {
+  .site-header--overlay:not(.is-solid) .nav__cta:hover {
     border-color: var(--surface);
     background: var(--surface);
   }
+}
+
+.site-header--overlay.is-solid {
+  color: var(--primary);
+}
+
+.site-header--overlay.is-solid :focus-visible {
+  outline-color: var(--primary);
 }
 
 body.menu-open .site-header--overlay {
@@ -907,6 +979,10 @@ body.menu-open .site-header--overlay {
 
 body.menu-open .site-header--overlay .site-header__inner {
   border-bottom-color: var(--line);
+}
+
+body.menu-open .site-header--overlay::before {
+  opacity: 0;
 }
 
 body.menu-open .site-header--overlay :focus-visible {

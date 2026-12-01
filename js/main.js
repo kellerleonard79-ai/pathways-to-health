@@ -56,6 +56,37 @@
   }
 
   // ==========================================================================
+  // Home header over the hero (see .site-header--overlay in styles.css):
+  // .is-scrolled once the page moves, .is-solid once the hero's bottom edge
+  // has passed under the header. --hero-left clips the scrim to the hero.
+  // ==========================================================================
+  const overlayHeader = document.querySelector(".site-header--overlay");
+  const hero = document.querySelector(".hero");
+
+  if (overlayHeader && hero) {
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      overlayHeader.style.setProperty("--hero-left", `${Math.max(0, heroBottom)}px`);
+      overlayHeader.classList.toggle("is-scrolled", window.scrollY > 0);
+      overlayHeader.classList.toggle("is-solid", heroBottom <= overlayHeader.offsetHeight);
+    };
+
+    const requestUpdate = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    update();
+  }
+
+  // ==========================================================================
   // Speakers (js/speakers.js): draw the cards, or leave the
   // "Lineup forthcoming" notice in place while the list is empty
   // ==========================================================================
