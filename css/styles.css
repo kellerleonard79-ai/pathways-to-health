@@ -2039,92 +2039,40 @@ body.menu-open .site-header--overlay :focus-visible {
 }
 
 /* ==========================================================================
-   Final registration band — the page's one green panel
+   Call-to-action band: the page's one green panel (Home, About, Speakers).
+   A single centered stack: the headline, then its button right beneath it,
+   so there is no empty column between the two.
    ========================================================================== */
 .cta-band {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--space-6);
-  row-gap: var(--space-6);
-  align-items: end;
-  padding: clamp(40px, 1.5rem + 4vw, 88px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding: clamp(40px, 1.25rem + 3vw, 72px) clamp(24px, 1rem + 3vw, 72px);
   border-radius: var(--radius);
   background: var(--primary);
   color: var(--surface);
-}
-
-.cta-band__copy {
-  grid-column: 1 / span 7;
-}
-
-.cta-band .eyebrow {
-  color: var(--accent);
+  text-align: center;
 }
 
 .cta-band .h1 {
+  max-width: 40ch;
   color: var(--surface);
-  font-size: clamp(2.375rem, 1.6rem + 2.8vw, 4rem);
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  text-wrap: balance;
 }
 
 .cta-band .h1 em {
   color: var(--accent);
 }
 
-.cta-band p {
-  max-width: 48ch;
-  margin-top: var(--space-5);
-  color: var(--on-primary-muted);
-}
-
 .cta-band__action {
-  grid-column: 9 / -1;
-  display: grid;
-  justify-items: start;
-  gap: var(--space-4);
-}
-
-.cta-band__action .fine {
-  color: var(--on-primary-muted);
-}
-
-/* Home and About: a shorter band, the headline set smaller, the button centered */
-.cta-band--compact {
-  align-items: center;
-  padding: clamp(28px, 1rem + 2vw, 48px);
-}
-
-@media (min-width: 900px) {
-  .cta-band--compact .cta-band__copy {
-    grid-column: 1 / span 8;
-  }
-}
-
-.cta-band--compact .cta-band__action {
-  justify-items: center;
-}
-
-.cta-band--compact .h1 {
-  font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem);
-}
-
-/* Speakers: the full-size band with its button centered in its column */
-.cta-band--centered {
-  align-items: center;
-}
-
-.cta-band--centered .cta-band__action {
-  justify-items: center;
+  display: flex;
+  justify-content: center;
 }
 
 .cta-band :focus-visible {
   outline-color: var(--accent);
-}
-
-@media (max-width: 899px) {
-  .cta-band__copy,
-  .cta-band__action {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ==========================================================================
@@ -2991,7 +2939,6 @@ select.input[aria-invalid="true"] {
   .section-head,
   .page-header__grid,
   .lineup-notice,
-  .cta-band,
   .callout,
   .schedule-layout,
   .form-layout {
