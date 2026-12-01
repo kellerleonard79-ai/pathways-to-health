@@ -2087,7 +2087,7 @@ body.menu-open .site-header--overlay :focus-visible {
   color: var(--on-primary-muted);
 }
 
-/* Home: a shorter band, the headline set smaller */
+/* Home and About: a shorter band, the headline set smaller, the button centered */
 .cta-band--compact {
   align-items: center;
   padding: clamp(28px, 1rem + 2vw, 48px);
