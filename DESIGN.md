@@ -74,7 +74,7 @@ These five are the whole palette. Body text is Green. Tints come only from opaci
 | h3          | Ground floor, east room       | Sans 600          | 17 / 1.4                      |       |
 | body        | The works are hung in natural light… | Sans 400   | 16 / 1.6                      | Color `--primary`, max 64ch |
 | small       | Open Tuesday to Sunday, 10:00–18:00 | Sans 400    | 13 / 1.5                      |       |
-| eyebrow     | SPRING EXHIBITION             | Sans 500, uppercase | 11 · +14% tracking          | Color `--primary` |
+| eyebrow     | SPRING EXHIBITION             | Sans 500, uppercase | 11 · +14% tracking          | Color `--primary`. Only when asked for (see Don't) |
 | data        | Cat. 014 · 42 × 30 cm · 2026  | Instrument Sans 400      | 12                            |       |
 
 Headings (display through h3) are set in Green (`--primary`).
@@ -156,6 +156,7 @@ All buttons: 44px min height, Instrument Sans 600, 14px.
 - Set body copy or UI labels in the serif.
 - Add colours outside these five, or use pure black.
 - Use shadows, gradients or radii above 3px (pills excepted).
+- Add an eyebrow (a small uppercase label) above a headline, heading or block of text unless one has been specifically asked for. This includes section numbers and category labels. The eyebrows in the card and panel examples above show how one is styled when requested; they are not a default.
 
 ---
 
