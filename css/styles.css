@@ -2186,17 +2186,56 @@ body.menu-open .site-header--overlay :focus-visible {
 /* ==========================================================================
    About
    ========================================================================== */
+/* Mission: the serif title sits in a narrow left column; the statement is
+   set large in the sans on the right, with a supporting line under a hairline */
 .mission-block {
-  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-7);
+  align-items: start;
+}
+
+.mission-block__head {
+  grid-column: 1 / span 4;
+}
+
+.mission-block__head .dot-rule {
+  max-width: 200px;
+  margin: var(--space-5) 0 0;
+}
+
+.mission-block__body {
+  grid-column: 5 / -1;
+  display: grid;
+  gap: var(--space-6);
 }
 
 .mission {
-  max-width: 30ch;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.625rem);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  max-width: 28ch;
+  font-family: var(--font-body);
+  font-size: clamp(1.625rem, 1.1rem + 1.9vw, 2.625rem); /* 26 → 42 */
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
   text-wrap: pretty;
+}
+
+.mission__support {
+  max-width: 50ch;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 1023px) {
+  .mission-block__head,
+  .mission-block__body {
+    grid-column: 1 / -1;
+  }
 }
 
 
