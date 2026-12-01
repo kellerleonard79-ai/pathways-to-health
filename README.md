@@ -9,13 +9,12 @@ The site has been stripped down for a rebuild (commit `4a3b5b6`):
 - **`index.html` is blank.** It keeps its `<head>` (title, meta tags, fonts, `css/styles.css`), but the `<header>`, the hero `<section>` and the three other `<section>`s are empty tags with no classes. The `<footer>` is the simple white one (logo; Home, About, Speakers, Schedule, FAQs and Instagram links; a Register button; legal line). It loads no script.
 - **`about.html` is rebuilt as a skeleton:** mission statement, what the conference is and what attendees get, a founder/host card, a partners grid and a Register band. Text in [square brackets] is placeholder copy, and the founder photo and partner logos are Mist stand-ins (see the comments in the file). Its header matches the home page's, and its footer is the same simple footer as the home page's. The Instagram handle in that footer is a placeholder (`@pathwaystohealth`). The old About page's FAQ is not on it; recover it with `git show f8b2a50:about.html`.
 - **`speakers.html` is rebuilt as a skeleton:** a page title and six speaker cards (three across on desktop, two on tablets, one on phones, where the photo sits beside the name). The cards are plain HTML with [square bracket] placeholder copy and Mist photo stand-ins; edit them in the file. They don't use `js/speakers.js`. The old page is in git history (`git show f8b2a50:speakers.html`).
-- **The registration and schedule pages are unchanged and still work:**
+- **The registration and schedule pages still work:**
   - Registration: `register.html` in the project root, at `/register.html`
   - Schedule: `schedule.html` in the project root, at `/schedule.html`
-- **Nothing links to them right now**, because the home page is blank. Open them by typing the address directly, e.g. `http://127.0.0.1:4001/register.html` when serving the folder locally (`python3 -m http.server 4001 --bind 127.0.0.1`). Their own headers and footers still link to About, Speakers and FAQ, which no longer exist.
+- **Every page shares one design:** the same header and footer, a skip link, and the same page title (an h1 with a dot rule and a short line beside it, no eyebrow). The older pages (schedule, register, ask, feedback) were brought in line with About and Speakers: no "Section N of 5" or uppercase labels, sentence-case panel headings, and the schedule's session types as outline tags. Serve the folder locally with `python3 -m http.server 4001 --bind 127.0.0.1` to preview.
 - **The registration form is live.** Submitting it creates a real registration in Supabase and may send a real email, even from a local preview.
 - **The design scheme is unchanged:** `DESIGN.md` (the Verdant scheme) and the tokens at the top of `css/styles.css`.
-- `ask.html` and `feedback.html` are also unchanged, but they link to the deleted pages too.
 
 ## Structure
 
@@ -25,7 +24,7 @@ about.html       About page (skeleton, see Current state)
 speakers.html    Speakers page (skeleton, see Current state)
 register.html    Registration form (green "Register" button in the navbar and home hero)
 schedule.html    Schedule page
-ask.html         Ask A Question form: questions for speakers (linked from the Speakers page and footer)
+ask.html         Ask A Question form: questions for speakers (linked from the home FAQ and the Schedule page)
 feedback.html    Feedback form for after the event (UNLINKED — see below)
 css/styles.css   All styles (design tokens at the top)
 js/main.js       Mobile menu, speaker cards, form validation and submission, hero paths, countdown, footer year
@@ -44,7 +43,7 @@ supabase/        Form backend: database migrations and the "register", "ask" and
 ## Unlinked pages — don't forget these
 
 - **`feedback.html` is intentionally not linked from anywhere** (not the navbar, footer, or any page). It is only reachable by typing the URL directly, e.g. `https://<your-domain>/feedback.html`. Share that URL directly (QR code, email, slides) when collecting feedback. It has `<meta name="robots" content="noindex">`, so search engines should leave it out of results.
-- **`ask.html` is not in the navbar.** It is reached through the "Submit a question" button on the Speakers page and the footer.
+- **`ask.html` is not in the navbar.** It is linked from the footer ("Ask a question"), the FAQ on the home page and the "At a glance" panel on the Schedule page.
 - These pages still carry the full navbar so visitors can get back to the rest of the site. When you edit the navbar across pages, edit it in these files too.
 
 ## Adding a page
@@ -86,7 +85,7 @@ The form on `ask.html` works the same way: it posts to the `ask` Edge Function (
 
 The form closes itself: from the date in its `data-closes` attribute (the day after the deadline), the page shows a "Questions are closed" notice instead.
 
-The contact email is a placeholder, `contact@example.com`, until a real one is chosen. It's in every page's footer, the last question in the About page's FAQ, and `CONTACT_EMAIL` at the top of `supabase/functions/register/index.ts`. Find them all with `grep -rn "contact@example.com" *.html supabase/functions`.
+The contact email is a placeholder, `contact@example.com`, until a real one is chosen. It's in a TODO comment in the home page's FAQ and in `CONTACT_EMAIL` at the top of `supabase/functions/register/index.ts`. Find them all with `grep -rn "contact@example.com" *.html supabase/functions`.
 
 ### Feedback
 

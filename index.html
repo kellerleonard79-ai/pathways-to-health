@@ -23,6 +23,10 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header: the same on every page. Edit it in all seven files, and move
+       aria-current="page" to the current page's link. ===== -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-current="page">
@@ -79,7 +83,7 @@
     <section class="section overview" aria-labelledby="overview-title">
       <div class="container split">
         <div class="split__head">
-          <h2 class="h1" id="overview-title">See what a career in healthcare really looks like, <em>before you pick a major.</em></h2>
+          <h2 class="h1" id="overview-title">See what a career in healthcare really looks like, before you pick a major.</h2>
           <p class="overview__text">A one-day conference organized by students at Pensacola High School, for high school and college students curious about healthcare. Hear doctors, nurses, researchers, and public health professionals talk honestly about how they got where they are, and ask the questions you can't get answered online.</p>
           <div class="actions">
             <a class="text-link" href="about.html">More about the conference <span class="arrow" aria-hidden="true">→</span></a>
@@ -108,7 +112,7 @@
     <section class="section section--muted" id="faq" aria-labelledby="faq-title">
       <div class="container split">
         <div class="split__head">
-          <h2 class="h1" id="faq-title">Frequently asked <em>questions.</em></h2>
+          <h2 class="h1" id="faq-title">Frequently asked questions.</h2>
         </div>
         <div class="split__body faq">
           <details>
@@ -158,10 +162,10 @@
   </main>
 
   <!-- Footer: the same on every page. Move aria-current to the current page's link. -->
-  <footer class="site-footer site-footer--simple">
+  <footer class="site-footer">
     <div class="container">
       <div class="footer__row">
-        <a class="brand" href="index.html" aria-current="page">
+        <a class="brand" href="index.html">
           <img src="images/logo-96.png" alt="" width="40" height="40" loading="lazy">
           <span class="brand__name">Pathways to Health</span>
         </a>
@@ -172,6 +176,7 @@
             <li><a href="speakers.html">Speakers</a></li>
             <li><a href="schedule.html">Schedule</a></li>
             <li><a href="index.html#faq">FAQs</a></li>
+            <li><a href="ask.html">Ask a question</a></li>
             <!-- PLACEHOLDER: swap in the real Instagram handle, in both the URL and the text -->
             <li class="footer__links-social">
               <a class="footer__social" href="https://www.instagram.com/pathwaystohealth/" rel="noopener">

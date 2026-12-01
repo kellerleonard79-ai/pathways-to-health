@@ -31,10 +31,7 @@
     <div class="container site-header__inner">
       <a class="brand" href="index.html">
         <img src="images/logo-96.png" alt="" width="42" height="42">
-        <span class="brand__text">
-          <span class="brand__name">Pathways to Health</span>
-          <span class="brand__meta">Pre-Health Conference</span>
-        </span>
+        <span class="brand__name">Pathways to Health</span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="nav__toggle-label">Menu</span>
@@ -45,9 +42,7 @@
           <li><a class="nav__link" href="about.html">About</a></li>
           <li><a class="nav__link" href="speakers.html">Speakers</a></li>
           <li><a class="nav__link" href="schedule.html" aria-current="page">Schedule</a></li>
-          <li><a class="nav__link" href="about.html#faq">FAQ</a></li>
         </ul>
-        <p class="nav__date"><time datetime="2027-02-06">Feb 6, 2027</time></p>
         <a class="btn btn--primary nav__cta" href="register.html">Register</a>
       </nav>
     </div>
@@ -57,14 +52,10 @@
     <section class="page-header" aria-labelledby="page-title">
       <div class="container page-header__grid">
         <div class="page-header__title">
-          <p class="eyebrow">Pathways to Health</p>
-          <h1 class="display" id="page-title">Conference <em>Schedule</em></h1>
+          <h1 class="h1" id="page-title">Conference schedule</h1>
           <div class="dot-rule" aria-hidden="true"></div>
         </div>
-        <div class="page-header__aside">
-          <p class="lead">One day, from check-in at 8:00 AM to closing remarks at 4:00 PM.</p>
-          <p class="page-header__meta"><time datetime="2027-02-06">Saturday, February 6, 2027</time><span>Pensacola High School</span></p>
-        </div>
+        <p class="page-header__aside">One day, from check-in at 8:00&nbsp;AM to closing remarks at 4:00&nbsp;PM, on <time datetime="2027-02-06">Saturday, February 6, 2027</time>, at Pensacola High School.</p>
       </div>
     </section>
 
@@ -157,60 +148,40 @@
     </section>
   </main>
 
-  <!-- ===== Footer: the same on every page ===== -->
+  <!-- Footer: the same on every page. Move aria-current to the current page's link. -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="footer__wordmark" href="index.html">
-            <img src="images/logo-96.png" alt="" width="48" height="48" loading="lazy">
-            <span>Pathways to Health</span>
-          </a>
-          <p>A pre-health conference organized by students at Pensacola High School, for the next generation of healthcare leaders.</p>
-        </div>
-
-        <nav class="footer__col footer__col--nav" aria-label="Footer">
-          <h2 class="footer__heading">Conference</h2>
+      <div class="footer__row">
+        <a class="brand" href="index.html">
+          <img src="images/logo-96.png" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__name">Pathways to Health</span>
+        </a>
+        <nav class="footer__links" aria-label="Footer">
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="speakers.html">Speakers</a></li>
             <li><a href="schedule.html" aria-current="page">Schedule</a></li>
-            <li><a href="about.html#faq">FAQ</a></li>
-          </ul>
-        </nav>
-
-        <div class="footer__col footer__col--part">
-          <h2 class="footer__heading">Take part</h2>
-          <ul>
-            <li><a href="register.html">Register</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
             <li><a href="ask.html">Ask a question</a></li>
+            <!-- PLACEHOLDER: swap in the real Instagram handle, in both the URL and the text -->
+            <li class="footer__links-social">
+              <a class="footer__social" href="https://www.instagram.com/pathwaystohealth/" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="17.25" cy="6.75" r="1.1" fill="currentColor"/></svg>
+                <span><span class="visually-hidden">Instagram: </span>@pathwaystohealth</span>
+              </a>
+            </li>
           </ul>
-        </div>
-
-        <div class="footer__col footer__col--venue">
-          <h2 class="footer__heading">Date and venue</h2>
-          <address>
-            <strong><time datetime="2027-02-06">Saturday, February 6, 2027</time></strong>
-            Pensacola High School<br>
-            500 West Maxwell Street<br>
-            Pensacola, FL 32501
-          </address>
-          <!-- TODO(contact): no real contact address is configured anywhere in the project.
-               Once there is one, add it here as
-               <a href="mailto:ADDRESS">ADDRESS</a>
-               and in the FAQ on about.html (see REDESIGN_NOTES.md, Flagged items). -->
-          <a class="btn btn--light" href="register.html">Register</a>
-        </div>
+          <a class="btn btn--primary footer__cta" href="register.html">Register</a>
+        </nav>
       </div>
-
-      <div class="footer__bottom">
+      <div class="footer__legal">
         <p>© <span data-year>2026</span> Pathways to Health</p>
-        <p class="footer__disclaimer">Pathways to Health is an independent, student-run event. It is not affiliated with, sponsored by, or endorsed by Harvard University or the Harvard Undergraduate World Pre-Health Conference.</p>
+        <p>An independent, student-run event. Not affiliated with, sponsored by, or endorsed by Harvard University or the Harvard Undergraduate World Pre-Health Conference.</p>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -59,7 +59,7 @@ These five are the whole palette. Body text is Green. Tints come only from opaci
 
 **Instrument Serif · Instrument Sans**
 
-- **Instrument Serif** — Display and headlines, 32px and up. Use italic for emphasis, often in gold at large sizes.
+- **Instrument Serif** — Display and headlines, 32px and up. Set them upright. Italic is reserved for the gold phrase in an inverse (green) panel; see Usage.
 - **Instrument Sans** — UI, headings and body text. Weights: 400 for body, 500 for UI, 600 for headings.
 - **Instrument Sans** — The `data` style (catalogue numbers, dimensions, dates).
 
@@ -128,7 +128,7 @@ All buttons: 44px min height, Instrument Sans 600, 14px.
 
 ### Cards
 
-- **Image card** — 4:5 image (Mist placeholder, radius 0), then a Instrument Sans catalogue line (`Cat. 014`), a serif title with one italic phrase (*Fern study, morning*), and a Sans small caption ("Graphite and gouache").
+- **Image card** — 4:5 image (Mist placeholder, radius 0), then a Instrument Sans catalogue line (`Cat. 014`), a serif title (Fern study, morning), and a Sans small caption ("Graphite and gouache").
 - **Info card** — White fill, 1px Mist border, radius 3. Green eyebrow ("VISIT"), serif heading ("Open six days a week"), body text, and a text link ("Plan a visit →").
 
 ### Inverse panel
@@ -145,13 +145,14 @@ All buttons: 44px min height, Instrument Sans 600, 14px.
 
 ### Do
 
-- Set headlines in serif, with one italic phrase.
+- Set headlines in serif, upright. Use italic only for the gold phrase in an inverse (green) panel, so at most one italic per page.
 - Pair a gold rule with the main headline only.
 - Use Mist for image placeholders, panels and fields.
 - Never set logo gold as text on white or Cream; use Green.
 
 ### Don't
 
+- Italicize phrases in page titles, section headings or body text for emphasis.
 - Fill buttons or large areas with gold.
 - Set body copy or UI labels in the serif.
 - Add colours outside these five, or use pure black.
