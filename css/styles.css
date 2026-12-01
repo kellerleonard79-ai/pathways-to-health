@@ -2107,6 +2107,15 @@ body.menu-open .site-header--overlay :focus-visible {
   font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem);
 }
 
+/* Speakers: the full-size band with its button centered in its column */
+.cta-band--centered {
+  align-items: center;
+}
+
+.cta-band--centered .cta-band__action {
+  justify-items: center;
+}
+
 .cta-band :focus-visible {
   outline-color: var(--accent);
 }
