@@ -411,8 +411,11 @@
   // (no bend) in the middle, and in a band --glass-bevel wide around the
   // rounded edge, each pixel pulls from further in along the edge's normal,
   // most strongly at the rim. --glass-bend is how far, in px (roughly half
-  // of it at the rim). It's redrawn when the box changes size. Other
-  // browsers, and anyone with Reduce transparency on, keep the CSS glass.
+  // of it at the rim). The bent band near the rim is also brightened, as
+  // thick glass gathers light at its curved edge, so the glass reads as glass
+  // even over the hero's dark, even wash; the glow fades out well before
+  // the text. It's redrawn when the box changes size. Other browsers, and
+  // anyone with Reduce transparency on, keep the CSS glass.
   // ==========================================================================
   const glasses = document.querySelectorAll(".glass");
   const canRefract =
@@ -428,7 +431,8 @@
     defs.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
     document.body.append(defs);
 
-    // Rounded-rectangle map: R and G hold the x and y pull (128 = none)
+    // Rounded-rectangle map: R and G hold the x and y pull (128 = none),
+    // B how much of the edge glow shows (0 = none)
     const drawMap = (w, h, radius, bevel) => {
       const canvas = document.createElement("canvas");
       canvas.width = w;
@@ -467,7 +471,7 @@
           const i = (y * w + x) * 4;
           img.data[i] = 128 - nx * pull * 127;
           img.data[i + 1] = 128 - ny * pull * 127;
-          img.data[i + 2] = 128;
+          img.data[i + 2] = pull * pull * 255;
           img.data[i + 3] = 255;
         }
       }
@@ -490,7 +494,37 @@
       bend.setAttribute("in2", "map");
       bend.setAttribute("xChannelSelector", "R");
       bend.setAttribute("yChannelSelector", "G");
-      filter.append(map, bend);
+      bend.setAttribute("result", "bent");
+
+      // Edge glow: the bent backdrop, brightened, shown through the map's B
+      const mask = document.createElementNS(SVG, "feColorMatrix");
+      mask.setAttribute("in", "map");
+      mask.setAttribute("type", "matrix");
+      mask.setAttribute("values", "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0");
+      mask.setAttribute("result", "band");
+      const light = document.createElementNS(SVG, "feComponentTransfer");
+      light.setAttribute("in", "bent");
+      light.setAttribute("result", "lit");
+      for (const channel of ["R", "G", "B"]) {
+        const fn = document.createElementNS(SVG, `feFunc${channel}`);
+        fn.setAttribute("type", "linear");
+        fn.setAttribute("slope", "1.7");
+        fn.setAttribute("intercept", "0.06");
+        light.append(fn);
+      }
+      const rim = document.createElementNS(SVG, "feComposite");
+      rim.setAttribute("in", "lit");
+      rim.setAttribute("in2", "band");
+      rim.setAttribute("operator", "in");
+      rim.setAttribute("result", "rim");
+      const merge = document.createElementNS(SVG, "feMerge");
+      for (const layer of ["bent", "rim"]) {
+        const node = document.createElementNS(SVG, "feMergeNode");
+        node.setAttribute("in", layer);
+        merge.append(node);
+      }
+
+      filter.append(map, bend, mask, light, rim, merge);
       defs.append(filter);
 
       let drawn = "";
@@ -516,7 +550,7 @@
         bend.setAttribute("scale", scale);
         el.style.setProperty(
           "--glass-backdrop",
-          `blur(4px) url(#${id}) saturate(1.8) brightness(1.05)`
+          `blur(2px) url(#${id}) saturate(1.8) brightness(1.05)`
         );
       };
 

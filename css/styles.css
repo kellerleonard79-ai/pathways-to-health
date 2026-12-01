@@ -1007,8 +1007,8 @@ body.menu-open .site-header--overlay :focus-visible {
   gap: var(--space-3);
   min-height: 44px;
   --glass-radius: var(--radius-pill);
-  --glass-bevel: 16px;
-  --glass-bend: 40;
+  --glass-bevel: 20px;
+  --glass-bend: 70;
   padding: 7px 18px 7px 8px;
   font-size: 14px;
   font-weight: 500;
@@ -1109,8 +1109,8 @@ body.menu-open .site-header--overlay :focus-visible {
    with the colour behind it boosted rather than washed out. The light
    catches a bright rim at the top left and a fainter one at the bottom
    right, and a soft sheen falls across the top. In Chromium, js/main.js
-   also bends the backdrop at the edges like a lens (an SVG displacement
-   filter drawn to each box's size; other browsers can't filter a backdrop
+   bends the backdrop at the edges like a lens and lights the bent rim (SVG
+   filters drawn to each box's size; other browsers can't filter a backdrop
    with SVG, so they get everything except the bend). The tint is light
    because the hero's green wash is already under the glass. Re-check text
    contrast if the photo or the wash changes. */
@@ -1183,8 +1183,8 @@ body.menu-open .site-header--overlay :focus-visible {
 
 /* Glass panel: countdown, date, location */
 .hero__info {
-  --glass-bevel: 26px;
-  --glass-bend: 64;
+  --glass-bevel: 36px;
+  --glass-bend: 120;
   display: flex;
   flex: 0 1 340px;
   flex-direction: column;
@@ -1309,8 +1309,8 @@ body.menu-open .site-header--overlay :focus-visible {
     align-items: center;
     justify-content: center;
     --glass-radius: 22px;
-    --glass-bevel: 16px;
-    --glass-bend: 44;
+    --glass-bevel: 22px;
+    --glass-bend: 80;
     gap: 18px;
     min-width: 0;
     padding: var(--space-4) 18px;
