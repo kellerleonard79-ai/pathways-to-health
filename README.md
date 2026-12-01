@@ -2,12 +2,26 @@
 
 The website for Pathways to Health, a student-run pre-health conference at Pensacola High School. Plain HTML, CSS, and a little vanilla JS. No build step. Open `index.html` in a browser and it works.
 
+## Current state (November 30, 2026, `redesign` branch)
+
+The site has been stripped down for a rebuild (commit `4a3b5b6`):
+
+- **`index.html` is blank.** It keeps its `<head>` (title, meta tags, fonts, `css/styles.css`), but the `<header>`, the hero `<section>`, the three other `<section>`s and the `<footer>` are empty tags with no classes. It loads no script.
+- **`about.html` (which held the FAQ) and `speakers.html` are deleted.** They can be recovered from git history (`git show f8b2a50:about.html`).
+- **The registration and schedule pages are unchanged and still work:**
+  - Registration: `register.html` in the project root, at `/register.html`
+  - Schedule: `schedule.html` in the project root, at `/schedule.html`
+- **Nothing links to them right now**, because the home page is blank. Open them by typing the address directly, e.g. `http://127.0.0.1:4001/register.html` when serving the folder locally (`python3 -m http.server 4001 --bind 127.0.0.1`). Their own headers and footers still link to About, Speakers and FAQ, which no longer exist.
+- **The registration form is live.** Submitting it creates a real registration in Supabase and may send a real email, even from a local preview.
+- **The design scheme is unchanged:** `DESIGN.md` (the Verdant scheme) and the tokens at the top of `css/styles.css`.
+- `ask.html` and `feedback.html` are also unchanged, but they link to the deleted pages too.
+
 ## Structure
 
 ```
-index.html       Home page
-about.html       About page
-speakers.html    Speakers page
+index.html       Home page (currently blank, see Current state)
+about.html       About page (deleted, see Current state)
+speakers.html    Speakers page (deleted, see Current state)
 register.html    Registration form (green "Register" button in the navbar and home hero)
 schedule.html    Schedule page
 ask.html         Ask A Question form: questions for speakers (linked from the Speakers page and footer)
