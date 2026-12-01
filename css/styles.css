@@ -1389,11 +1389,11 @@ body.menu-open .site-header--overlay :focus-visible {
   margin-top: var(--space-5);
 }
 
-/* Desktop: center the intro against the taller agenda so the empty space
-   splits above and below it instead of pooling underneath */
+/* Desktop: the intro stays in view beside the taller agenda as it scrolls */
 @media (min-width: 1024px) {
   .overview .split__head {
-    align-self: center;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
   }
 }
 
