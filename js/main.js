@@ -373,6 +373,127 @@
   refreshCountdowns();
   if (countdowns.length) setInterval(refreshCountdowns, 60000);
 
+  // ==========================================================================
+  // Liquid glass refraction (.glass, Chromium only). Each box gets an SVG
+  // displacement filter in its backdrop-filter, so the photo bends at the
+  // edges like a lens. The map is drawn on a canvas to the box's size: grey
+  // (no bend) in the middle, and in a band --glass-bevel wide around the
+  // rounded edge, each pixel pulls from further in along the edge's normal,
+  // most strongly at the rim. --glass-bend is how far, in px (roughly half
+  // of it at the rim). It's redrawn when the box changes size. Other
+  // browsers, and anyone with Reduce transparency on, keep the CSS glass.
+  // ==========================================================================
+  const glasses = document.querySelectorAll(".glass");
+  const canRefract =
+    glasses.length &&
+    navigator.userAgentData?.brands?.some((b) => b.brand === "Chromium") &&
+    !matchMedia("(prefers-reduced-transparency: reduce)").matches;
+
+  if (canRefract) {
+    const SVG = "http://www.w3.org/2000/svg";
+    const defs = document.createElementNS(SVG, "svg");
+    defs.setAttribute("aria-hidden", "true");
+    defs.setAttribute("focusable", "false");
+    defs.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    document.body.append(defs);
+
+    // Rounded-rectangle map: R and G hold the x and y pull (128 = none)
+    const drawMap = (w, h, radius, bevel) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      const img = ctx.createImageData(w, h);
+      const hw = w / 2;
+      const hh = h / 2;
+      const r = Math.min(radius, hw, hh);
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const px = x + 0.5 - hw;
+          const py = y + 0.5 - hh;
+          const qx = Math.abs(px) - (hw - r);
+          const qy = Math.abs(py) - (hh - r);
+          let nx;
+          let ny;
+          let depth; // distance in from the edge
+          if (qx > 0 && qy > 0) {
+            const len = Math.hypot(qx, qy) || 1;
+            nx = (qx / len) * Math.sign(px);
+            ny = (qy / len) * Math.sign(py);
+            depth = r - len;
+          } else if (qx > qy) {
+            nx = Math.sign(px);
+            ny = 0;
+            depth = r - qx;
+          } else {
+            nx = 0;
+            ny = Math.sign(py);
+            depth = r - qy;
+          }
+          const t = Math.min(Math.max(1 - depth / bevel, 0), 1);
+          const pull = t ** 1.6; // a lens's curve: steepest at the rim
+          const i = (y * w + x) * 4;
+          img.data[i] = 128 - nx * pull * 127;
+          img.data[i + 1] = 128 - ny * pull * 127;
+          img.data[i + 2] = 128;
+          img.data[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return canvas.toDataURL();
+    };
+
+    glasses.forEach((el, n) => {
+      const id = `glass-refract-${n}`;
+      const filter = document.createElementNS(SVG, "filter");
+      filter.id = id;
+      filter.setAttribute("filterUnits", "userSpaceOnUse");
+      filter.setAttribute("primitiveUnits", "userSpaceOnUse");
+      filter.setAttribute("color-interpolation-filters", "sRGB");
+      const map = document.createElementNS(SVG, "feImage");
+      map.setAttribute("result", "map");
+      map.setAttribute("preserveAspectRatio", "none");
+      const bend = document.createElementNS(SVG, "feDisplacementMap");
+      bend.setAttribute("in", "SourceGraphic");
+      bend.setAttribute("in2", "map");
+      bend.setAttribute("xChannelSelector", "R");
+      bend.setAttribute("yChannelSelector", "G");
+      filter.append(map, bend);
+      defs.append(filter);
+
+      let drawn = "";
+      const update = () => {
+        const w = Math.round(el.offsetWidth);
+        const h = Math.round(el.offsetHeight);
+        if (!w || !h) return;
+        const style = getComputedStyle(el);
+        const radius = parseFloat(style.borderTopLeftRadius) || 0;
+        const bevel = parseFloat(style.getPropertyValue("--glass-bevel")) || 18;
+        const scale = parseFloat(style.getPropertyValue("--glass-bend")) || 24;
+        const key = [w, h, radius, bevel, scale].join();
+        if (key === drawn) return;
+        drawn = key;
+
+        for (const node of [filter, map]) {
+          node.setAttribute("x", 0);
+          node.setAttribute("y", 0);
+          node.setAttribute("width", w);
+          node.setAttribute("height", h);
+        }
+        map.setAttribute("href", drawMap(w, h, radius, bevel));
+        bend.setAttribute("scale", scale);
+        el.style.setProperty(
+          "--glass-backdrop",
+          `blur(4px) url(#${id}) saturate(1.8) brightness(1.05)`
+        );
+      };
+
+      update();
+      new ResizeObserver(update).observe(el);
+    });
+  }
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();
