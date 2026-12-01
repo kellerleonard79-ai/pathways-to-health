@@ -2136,6 +2136,22 @@ body.menu-open .site-header--overlay :focus-visible {
   }
 }
 
+/* FAQ section: heading centered in the left column, a wider accordion on the right */
+@media (min-width: 1024px) {
+  .split--faq {
+    align-items: center;
+  }
+
+  .split--faq .split__head {
+    text-align: center;
+  }
+
+  .split--faq .split__body {
+    grid-column: 6 / -1;
+    max-width: 76ch;
+  }
+}
+
 /* FAQ accordion: native <details>, so it works by keyboard and without JS */
 .faq {
   border-top: 1px solid var(--line-strong);
