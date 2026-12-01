@@ -2939,6 +2939,113 @@ select.input[aria-invalid="true"] {
 }
 
 /* ==========================================================================
+   Section-by-section scrolling (ported from the previous site)
+   Pages with html.snap-sections (Home, About, Speakers) stop at each
+   section and at the footer, on every device. Each section fills the
+   screen below the header (scroll-padding keeps the header from covering a
+   section's top), with its content centered. snap-stop means a hard swipe
+   can't skip a stop. Sections taller than the screen scroll freely inside,
+   then the next one snaps in. The speaker grid stops at each row of
+   speakers instead.
+   ========================================================================== */
+html.snap-sections {
+  /* The header's full height, counting its 1px bottom border */
+  --snap-header: calc(var(--header-height) + 1px);
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--snap-header);
+  /* No elastic bounce past the ends: a fast swipe back up to the first
+     section overshot the top and showed blank white above the header
+     before springing back */
+  overscroll-behavior-y: none;
+}
+
+/* Home: the header floats over the hero and its white bar has no border
+   outside its height */
+html.snap-sections:has(.site-header--overlay) {
+  --snap-header: var(--header-height);
+}
+
+.snap-sections :is(.hero, main > .section) {
+  min-height: calc(100vh - var(--snap-header));
+  /* The screen's height with the browser's toolbars showing (phones,
+     iPad Safari); the same as 100vh on desktops. */
+  min-height: calc(100svh - var(--snap-header));
+  /* The screen's actual current height. On phones svh stays at the
+     toolbars-showing height, so once Safari tucks its toolbars away each
+     screen came up short and the top of the next section showed under
+     it. dvh follows the toolbars. */
+  min-height: calc(100dvh - var(--snap-header));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* The hero runs under the floating header, so it fills the whole screen */
+.snap-sections main > .hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+/* Center the content vertically (the hero already does this itself) */
+.snap-sections main > .section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* The FAQ sizes itself to one screen too; keep it on the same measure,
+   and let the #faq link land on the section's snap stop */
+.snap-sections #faq {
+  min-height: calc(100dvh - var(--snap-header));
+  scroll-margin-top: 0;
+}
+
+.snap-sections .site-footer {
+  scroll-snap-align: end;
+}
+
+/* Each row of speakers is a stop, with one row gap of space under the
+   header. The grid's own top padding gives the first row that same space,
+   so its stop is the top of the page. The section itself stops being a
+   snap target: it's taller than the screen, which would let the scroll
+   rest anywhere inside it. */
+.snap-sections main > .section:has(.speakers) {
+  padding-top: 0;
+  scroll-snap-align: none;
+}
+
+.snap-sections .speakers {
+  --speakers-row-gap: var(--space-6);
+  row-gap: var(--speakers-row-gap);
+  padding-top: var(--speakers-row-gap);
+}
+
+.snap-sections .speakers > li {
+  scroll-margin-top: var(--speakers-row-gap);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* A whole card fits on the screen, with a row gap above and below it. When
+   the screen is too short, the photo gives up height (cropping, not
+   squashing) and the text keeps its size. */
+.snap-sections .speaker {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--snap-header) - 2 * var(--speakers-row-gap));
+  max-height: calc(100svh - var(--snap-header) - 2 * var(--speakers-row-gap));
+}
+
+.snap-sections .speaker > * {
+  flex-shrink: 0;
+}
+
+.snap-sections .speaker__photo {
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+/* ==========================================================================
    Motion preferences
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
