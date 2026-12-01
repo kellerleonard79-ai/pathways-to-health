@@ -585,6 +585,56 @@
     });
   }
 
+  // ==========================================================================
+  // FAQ accordion: animate each <details> open and shut, so the section
+  // grows and shrinks smoothly and the heading beside it (centered by CSS)
+  // glides with it. Without JS, or with reduced motion, the native toggle
+  // still works and simply snaps.
+  // ==========================================================================
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll(".faq details").forEach((item) => {
+    const summary = item.querySelector("summary");
+    if (!summary) return;
+    let anim = null;
+    let closing = false;
+
+    const finish = (open) => {
+      item.open = open;
+      item.style.height = "";
+      item.style.overflow = "";
+      anim = null;
+      closing = false;
+    };
+
+    summary.addEventListener("click", (e) => {
+      if (reduceMotion.matches || !item.animate) return;
+      e.preventDefault();
+
+      // Start from wherever it is now, even mid-animation
+      const from = item.offsetHeight;
+      const shut = !item.open || closing;
+      if (anim) anim.cancel();
+      item.style.overflow = "hidden";
+
+      let to;
+      if (shut) {
+        item.open = true;
+        to = item.offsetHeight;
+        closing = false;
+      } else {
+        to = summary.offsetHeight + (item.offsetHeight - item.clientHeight);
+        closing = true;
+      }
+
+      anim = item.animate(
+        { height: [`${from}px`, `${to}px`] },
+        { duration: 280, easing: "cubic-bezier(0.2, 0, 0, 1)" }
+      );
+      anim.onfinish = () => finish(shut);
+    });
+  });
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();

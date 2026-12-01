@@ -2331,10 +2331,25 @@ body.menu-open .site-header--overlay :focus-visible {
   }
 }
 
-/* FAQ section: heading centered in the left column, a wider accordion on the right */
+/* FAQ section: heading centered in the left column, a wider accordion on the
+   right. The accordion runs edge to edge: its first row starts at the
+   section's top edge and its last row ends at the bottom edge, so the
+   section's own borders stand in for the list's outer rules. */
 @media (min-width: 1024px) {
+  #faq {
+    padding-block: 0;
+  }
+
   .split--faq {
     align-items: center;
+  }
+
+  .split--faq .faq {
+    border-top: 0;
+  }
+
+  .split--faq .faq details:last-of-type {
+    border-bottom: 0;
   }
 
   .split--faq .split__head {
