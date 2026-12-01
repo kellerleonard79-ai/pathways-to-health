@@ -411,10 +411,9 @@
   // (no bend) in the middle, and in a band --glass-bevel wide around the
   // rounded edge, each pixel pulls from further in along the edge's normal,
   // most strongly at the rim. --glass-bend is how far, in px (roughly half
-  // of it at the rim). The bent band near the rim is also brightened, as
-  // thick glass gathers light at its curved edge, so the glass reads as glass
-  // even over the hero's dark, even wash; the glow fades out well before
-  // the text. It's redrawn when the box changes size. Other browsers, and
+  // of it at the rim). A thin line right at the rim is also brightened, as
+  // thick glass catches light at its curved edge, so the glass reads as
+  // glass even over the hero's dark, even wash. It's redrawn when the box changes size. Other browsers, and
   // anyone with Reduce transparency on, keep the CSS glass.
   // ==========================================================================
   const glasses = document.querySelectorAll(".glass");
@@ -471,7 +470,7 @@
           const i = (y * w + x) * 4;
           img.data[i] = 128 - nx * pull * 127;
           img.data[i + 1] = 128 - ny * pull * 127;
-          img.data[i + 2] = pull * pull * 255;
+          img.data[i + 2] = pull ** 4 * 255; // only the outer few px
           img.data[i + 3] = 255;
         }
       }
@@ -508,8 +507,8 @@
       for (const channel of ["R", "G", "B"]) {
         const fn = document.createElementNS(SVG, `feFunc${channel}`);
         fn.setAttribute("type", "linear");
-        fn.setAttribute("slope", "1.7");
-        fn.setAttribute("intercept", "0.06");
+        fn.setAttribute("slope", "1.35");
+        fn.setAttribute("intercept", "0.03");
         light.append(fn);
       }
       const rim = document.createElementNS(SVG, "feComposite");
@@ -550,7 +549,7 @@
         bend.setAttribute("scale", scale);
         el.style.setProperty(
           "--glass-backdrop",
-          `blur(2px) url(#${id}) saturate(1.8) brightness(1.05)`
+          `blur(1.5px) url(#${id}) saturate(1.8) brightness(1.05)`
         );
       };
 
