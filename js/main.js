@@ -11,6 +11,7 @@
   function setMenu(open, { restoreFocus = false } = {}) {
     toggle.setAttribute("aria-expanded", String(open));
     if (toggleLabel) toggleLabel.textContent = open ? "Close" : "Menu";
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
     if (open) {
@@ -326,10 +327,13 @@
   }
 
   // ==========================================================================
-  // Countdown to the conference, in whole calendar days in the visitor's
-  // local time (midnight to midnight, so a DST change can't make it off by
-  // one). It refreshes itself at the next local midnight. An empty
-  // data-countdown hides it.
+  // Countdown to the conference. data-countdown is when doors open and
+  // data-countdown-end when the day finishes, as ISO times with the venue's
+  // offset (2027-02-06T08:00:00-06:00). Days are whole calendar days in the
+  // visitor's local time (midnight to midnight, so a DST change can't make it
+  // off by one), counted to the date written in data-countdown. On the day it
+  // says "Today" and data-countdown-today; after data-countdown-end, "Thanks
+  // for coming". It re-checks every minute. An empty data-countdown hides it.
   // ==========================================================================
   function daysUntil(y, m, d, now = new Date()) {
     const target = Date.UTC(y, m - 1, d);
@@ -338,38 +342,36 @@
   }
 
   function renderCountdown(el) {
-    const [y, m, d] = el.dataset.countdown.split("-").map(Number);
-    const days = daysUntil(y, m, d);
+    const start = el.dataset.countdown;
+    const [y, m, d] = start.slice(0, 10).split("-").map(Number);
+    const end = new Date(el.dataset.countdownEnd || start);
+    const now = new Date();
+    const days = daysUntil(y, m, d, now);
     const num = el.querySelector("[data-countdown-days]");
     const label = el.querySelector("[data-countdown-label]");
 
-    if (days > 0) {
+    el.classList.remove("is-today", "is-past");
+    if (now >= end || days < 0) {
+      el.classList.add("is-past");
+      num.textContent = "✓";
+      label.textContent = "Thanks for coming";
+    } else if (days === 0) {
+      el.classList.add("is-today");
+      num.textContent = "Today";
+      label.textContent = el.dataset.countdownToday || "See you there";
+    } else {
       num.textContent = days;
       label.textContent = days === 1 ? "day to go" : "days to go";
-    } else if (days === 0) {
-      num.textContent = "Today";
-      label.textContent = "See you there";
-    } else {
-      el.hidden = true;
     }
   }
 
-  const countdowns = document.querySelectorAll("[data-countdown]");
-  countdowns.forEach((el) => {
-    if (!el.dataset.countdown) {
-      el.hidden = true;
-      return;
-    }
-    renderCountdown(el);
+  const countdowns = [...document.querySelectorAll("[data-countdown]")].filter((el) => {
+    el.hidden = !el.dataset.countdown;
+    return !el.hidden;
   });
-
-  if (countdowns.length) {
-    const now = new Date();
-    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
-    setTimeout(() => {
-      countdowns.forEach((el) => el.dataset.countdown && renderCountdown(el));
-    }, midnight - now);
-  }
+  const refreshCountdowns = () => countdowns.forEach(renderCountdown);
+  refreshCountdowns();
+  if (countdowns.length) setInterval(refreshCountdowns, 60000);
 
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => {

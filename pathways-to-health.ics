@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pathways to Health//Conference//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:STANDARD
+DTSTART:20261101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20270314T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:pathways-to-health-2027-02-06@pathwaystohealth
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=America/Chicago:20270206T080000
+DTEND;TZID=America/Chicago:20270206T160000
+SUMMARY:Pathways to Health
+DESCRIPTION:A one-day pre-health conference for high school and college stu
+ dents. Keynotes\, panels and conversations with doctors\, nurses\, researc
+ hers and public health professionals. Check-in opens at 8:00 AM.
+LOCATION:Pensacola High School\, 500 West Maxwell Street\, Pensacola\, FL 3
+ 2501
+END:VEVENT
+END:VCALENDAR
