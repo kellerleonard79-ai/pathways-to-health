@@ -6,8 +6,9 @@ The website for Pathways to Health, a student-run pre-health conference at Pensa
 
 The site has been stripped down for a rebuild (commit `4a3b5b6`):
 
-- **`index.html` is blank.** It keeps its `<head>` (title, meta tags, fonts, `css/styles.css`), but the `<header>`, the hero `<section>`, the three other `<section>`s and the `<footer>` are empty tags with no classes. It loads no script.
-- **`about.html` (which held the FAQ) and `speakers.html` are deleted.** They can be recovered from git history (`git show f8b2a50:about.html`).
+- **`index.html` is blank.** It keeps its `<head>` (title, meta tags, fonts, `css/styles.css`), but the `<header>`, the hero `<section>` and the three other `<section>`s are empty tags with no classes. The `<footer>` is the simple white one (logo; Home, About, Speakers, Schedule, FAQs and Instagram links; a Register button; legal line). It loads no script.
+- **`about.html` is rebuilt as a skeleton:** mission statement, what the conference is and what attendees get, a founder/host card, a partners grid and a Register band. Text in [square brackets] is placeholder copy, and the founder photo and partner logos are Mist stand-ins (see the comments in the file). Its header matches the home page's, and its footer is the same simple footer as the home page's. The Instagram handle in that footer is a placeholder (`@pathwaystohealth`). The old About page's FAQ is not on it; recover it with `git show f8b2a50:about.html`.
+- **`speakers.html` is rebuilt as a skeleton:** a page title and six speaker cards (three across on desktop, two on tablets, one on phones, where the photo sits beside the name). The cards are plain HTML with [square bracket] placeholder copy and Mist photo stand-ins; edit them in the file. They don't use `js/speakers.js`. The old page is in git history (`git show f8b2a50:speakers.html`).
 - **The registration and schedule pages are unchanged and still work:**
   - Registration: `register.html` in the project root, at `/register.html`
   - Schedule: `schedule.html` in the project root, at `/schedule.html`
@@ -20,8 +21,8 @@ The site has been stripped down for a rebuild (commit `4a3b5b6`):
 
 ```
 index.html       Home page (currently blank, see Current state)
-about.html       About page (deleted, see Current state)
-speakers.html    Speakers page (deleted, see Current state)
+about.html       About page (skeleton, see Current state)
+speakers.html    Speakers page (skeleton, see Current state)
 register.html    Registration form (green "Register" button in the navbar and home hero)
 schedule.html    Schedule page
 ask.html         Ask A Question form: questions for speakers (linked from the Speakers page and footer)
@@ -38,7 +39,7 @@ supabase/        Form backend: database migrations and the "register", "ask" and
 - **Fonts:** Instrument Serif (display), Instrument Sans (UI and body) load from Google Fonts in each page's `<head>`. To swap them, change that link and the `--font-display` / `--font-body` / `--font-mono` tokens in `css/styles.css`.
 - **Colors and spacing:** edit the tokens in `:root` at the top of `css/styles.css`.
 - **Header and footer:** these are duplicated in each HTML file. Keep them in sync when editing, and move `aria-current="page"` to the current page's header and footer links on any new page.
-- **Speakers:** add each confirmed speaker to `js/speakers.js` (the fields are described at the top of the file). The Speakers page and the home page draw their cards from that list, and show a "Lineup forthcoming" notice while it's empty.
+- **Speakers:** each speaker is a card in `speakers.html`. Replace the [bracketed] text, and swap the photo `<div>` for the `<img>` shown in the comment above it. Add or remove a card by copying or deleting its `<li>`. (`js/speakers.js` and its card-drawing code in `js/main.js` are left over from the old page and aren't used by this one.)
 
 ## Unlinked pages — don't forget these
 

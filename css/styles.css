@@ -1029,10 +1029,8 @@ ol {
 }
 
 .event-strip dt {
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
@@ -1046,6 +1044,56 @@ ol {
   display: block;
   font-weight: 400;
   color: var(--ink-muted);
+}
+
+.event-strip dd a {
+  text-decoration: underline 1.5px var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* Home: three facts (date, countdown, location). Stays three across on
+   tablets, then stacks with the base phone rules below */
+.event-strip--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  /* Doubled class: beats the two-column .event-strip rule further down */
+  .event-strip.event-strip--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .event-strip--3 .event-strip__item:nth-child(3) {
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--line);
+  }
+
+  .event-strip--3 .event-strip__item:nth-child(n + 3) {
+    border-top: 0;
+  }
+}
+
+/* Home: a Mist block holding the hero's place until it's designed */
+.hero__placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 2;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 599px) {
+  .hero__placeholder {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Home: heading over the day-at-a-glance list */
+.overview__heading {
+  margin-bottom: var(--space-4);
 }
 
 /* Countdown: the number set in the serif; the cell keeps its size while
@@ -1212,13 +1260,22 @@ ol {
 .speakers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-8) var(--space-6);
+  gap: var(--space-6);
 }
 
+.speakers > li {
+  display: flex;
+}
+
+/* Speaker card: White, Mist hairline, a 4:5 portrait on top */
 .speaker {
   display: grid;
-  align-content: start;
-  gap: var(--space-3);
+  grid-template-rows: auto auto 1fr;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
 }
 
 /* Fixed 4:5 portrait; a Mist block stands in until a photo arrives */
@@ -1228,12 +1285,19 @@ ol {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
-  margin-bottom: var(--space-3);
   object-fit: cover;
+  border-radius: 0;
   background: var(--surface-2);
   font-family: var(--font-display);
   font-size: 3rem;
   color: var(--ink-muted);
+}
+
+.speaker__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-3);
 }
 
 .speaker__meta {
@@ -1269,19 +1333,58 @@ ol {
 
 .speaker__bio {
   max-width: 60ch;
+  padding: 0 var(--space-5) var(--space-5);
   color: var(--ink-muted);
+}
+
+.section-head__title .dot-rule {
+  margin-bottom: 0;
 }
 
 @media (max-width: 1023px) {
   .speakers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
   }
 }
 
+/* Phones: one column, with a small portrait beside the name and role
+   so six cards don't stack into six full-screen photos */
 @media (max-width: 599px) {
   .speakers {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-7);
+    gap: var(--space-4);
+  }
+
+  .speaker {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+
+  .speaker__photo {
+    font-size: 2rem;
+  }
+
+  .speaker__body {
+    align-self: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .speaker__name {
+    font-size: 1.625rem;
+  }
+
+  .speaker__role {
+    font-size: var(--fs-small);
+  }
+
+  .speaker__bio {
+    grid-column: 1 / -1;
+    padding: var(--space-4);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-small);
   }
 }
 
@@ -1823,6 +1926,104 @@ ol {
 @media (max-width: 899px) {
   .principles {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Founder / host card: one person, a 4:5 portrait beside the text */
+.host-card {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--space-6) clamp(32px, 1rem + 3vw, 72px);
+  align-items: center;
+  max-width: 1000px;
+  padding: clamp(24px, 1rem + 1.5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* A Mist block stands in until a photo arrives */
+.host-card__photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0;
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--ink-muted);
+}
+
+.host-card__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.host-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.host-card__role {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.host-card__role span {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.host-card__bio {
+  max-width: 60ch;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 699px) {
+  .host-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .host-card__photo {
+    max-width: 320px;
+  }
+}
+
+/* Partners: equal Mist tiles holding a logo (or the name until one arrives) */
+.partners {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.partner {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-weight: 500;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.partner img {
+  max-width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+@media (max-width: 899px) {
+  .partners {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2480,6 +2681,109 @@ select.input[aria-invalid="true"] {
 
   .footer__col--part {
     grid-column: 2;
+  }
+}
+
+/* Simple footer (home, About, Speakers): white, one row of brand, links and
+   Register, then
+   the legal line. The green .site-footer above is still used by the older
+   pages (register, schedule, ask, feedback). */
+.site-footer--simple {
+  padding: var(--space-7) 0 var(--space-6);
+  background: var(--surface);
+  color: var(--primary);
+  border-top: 1px solid var(--surface-2);
+}
+
+.site-footer--simple :focus-visible {
+  outline-color: var(--primary);
+}
+
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-7);
+}
+
+.footer__row .brand img {
+  width: 40px;
+  height: 40px;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.footer__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-6);
+}
+
+.footer__links a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 10px) / 0 1.5px no-repeat;
+  transition: background-size var(--duration) var(--ease);
+}
+
+.footer__links a:not(.btn):hover,
+.footer__links a:not(.btn)[aria-current="page"] {
+  background-size: 100% 1.5px;
+}
+
+.footer__social svg {
+  flex: none;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-7);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--surface-2);
+  font-size: var(--fs-fine);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.footer__legal p:last-child {
+  max-width: 72ch;
+}
+
+@media (max-width: 599px) {
+  .footer__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer__links {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+  }
+
+  .footer__links ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-5);
+    width: 100%;
+  }
+
+  .footer__links-social {
+    grid-column: 1 / -1;
   }
 }
 
