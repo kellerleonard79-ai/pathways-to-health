@@ -1389,6 +1389,14 @@ body.menu-open .site-header--overlay :focus-visible {
   margin-top: var(--space-5);
 }
 
+/* Desktop: center the intro against the taller agenda so the empty space
+   splits above and below it instead of pooling underneath */
+@media (min-width: 1024px) {
+  .overview .split__head {
+    align-self: center;
+  }
+}
+
 .fields {
   display: flex;
   flex-wrap: wrap;
