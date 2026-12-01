@@ -878,7 +878,7 @@ ol {
    The two backgrounds are separate layers so they can cross-fade.
    In the phone menu it goes back to the standard white header. */
 .site-header--overlay {
-  --scrim-fade: 72px; /* how far the scrim's soft edge reaches below the bar */
+  --scrim-fade: 120px; /* how far the scrim's soft edge reaches below the bar */
   position: fixed;
   inset: 0 0 auto;
   background: transparent;
@@ -898,21 +898,39 @@ ol {
   transition: opacity 240ms var(--ease);
 }
 
-/* The scrim: same rgb as the hero wash, solid enough behind the bar to
-   keep the links at 4.5:1 over any hero text, then easing out to clear */
+/* The scrim: the hero wash's colour, solid enough behind the bar to keep
+   the links at 4.5:1 over any hero text, then a long eased tail. The
+   shape lives in the mask, so the blur and the colour fade out together;
+   its stops follow an ease-out curve, so there's no visible line where it
+   ends. --scrim-in (0 to 1, set by js/main.js from the scroll position)
+   fades it in over the first stretch of scrolling instead of switching it on. */
 .site-header--overlay::before {
-  height: calc(var(--header-height) + var(--scrim-fade));
-  background: linear-gradient(
+  --t: var(--header-height); /* where the tail starts */
+  --f: var(--scrim-fade);
+  height: calc(var(--t) + var(--f));
+  opacity: var(--scrim-in, 0);
+  transition: opacity 120ms linear;
+  background: rgba(4, 30, 19, 0.95);
+  --scrim-mask: linear-gradient(
     to bottom,
-    rgba(4, 30, 19, 0.94) 0,
-    rgba(4, 30, 19, 0.86) var(--header-height),
-    rgba(4, 30, 19, 0.5) calc(var(--header-height) + var(--scrim-fade) * 0.45),
-    rgba(4, 30, 19, 0)
+    #000 0,
+    rgba(0, 0, 0, 0.91) var(--t),
+    rgba(0, 0, 0, 0.67) calc(var(--t) + var(--f) * 0.19),
+    rgba(0, 0, 0, 0.495) calc(var(--t) + var(--f) * 0.34),
+    rgba(0, 0, 0, 0.35) calc(var(--t) + var(--f) * 0.47),
+    rgba(0, 0, 0, 0.255) calc(var(--t) + var(--f) * 0.565),
+    rgba(0, 0, 0, 0.177) calc(var(--t) + var(--f) * 0.65),
+    rgba(0, 0, 0, 0.115) calc(var(--t) + var(--f) * 0.73),
+    rgba(0, 0, 0, 0.068) calc(var(--t) + var(--f) * 0.802),
+    rgba(0, 0, 0, 0.038) calc(var(--t) + var(--f) * 0.861),
+    rgba(0, 0, 0, 0.02) calc(var(--t) + var(--f) * 0.91),
+    rgba(0, 0, 0, 0.008) calc(var(--t) + var(--f) * 0.952),
+    transparent
   );
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 var(--header-height), transparent);
-  mask-image: linear-gradient(to bottom, #000 var(--header-height), transparent);
+  -webkit-mask-image: var(--scrim-mask);
+  mask-image: var(--scrim-mask);
   clip-path: inset(0 0 max(0px, calc(var(--header-height) + var(--scrim-fade) - var(--hero-left, 100vh))) 0);
 }
 
@@ -923,12 +941,9 @@ ol {
   border-bottom: 1px solid var(--line);
 }
 
-.site-header--overlay.is-scrolled::before {
-  opacity: 1;
-}
-
 .site-header--overlay.is-solid::before {
   opacity: 0;
+  transition-duration: 240ms;
 }
 
 .site-header--overlay.is-solid::after {

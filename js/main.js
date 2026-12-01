@@ -59,16 +59,34 @@
   // Home header over the hero (see .site-header--overlay in styles.css):
   // .is-scrolled once the page moves, .is-solid once the hero's bottom edge
   // has passed under the header. --hero-left clips the scrim to the hero.
+  // --scrim-in fades the scrim in as the page scrolls, eased (smoothstep) so
+  // it neither starts nor finishes abruptly. The fade is timed to the first
+  // visible hero element (the ask pill, or the eyebrow on phones, where the
+  // pill is hidden): it's fully in by the time that element is halfway into
+  // the bar, so nothing reaches the links before the scrim does.
   // ==========================================================================
   const overlayHeader = document.querySelector(".site-header--overlay");
   const hero = document.querySelector(".hero");
 
   if (overlayHeader && hero) {
     let ticking = false;
+    let fadeRange = 160;
+
+    const measure = () => {
+      const first = [...hero.querySelectorAll(".hero__ask, .hero__eyebrow")].find(
+        (el) => el.offsetParent !== null
+      );
+      if (!first) return;
+      const box = first.getBoundingClientRect();
+      const top = box.top + window.scrollY;
+      fadeRange = Math.min(200, Math.max(40, top - overlayHeader.offsetHeight + box.height / 2));
+    };
 
     const update = () => {
       ticking = false;
       const heroBottom = hero.getBoundingClientRect().bottom;
+      const p = Math.min(1, Math.max(0, window.scrollY / fadeRange));
+      overlayHeader.style.setProperty("--scrim-in", (p * p * (3 - 2 * p)).toFixed(3));
       overlayHeader.style.setProperty("--hero-left", `${Math.max(0, heroBottom)}px`);
       overlayHeader.classList.toggle("is-scrolled", window.scrollY > 0);
       overlayHeader.classList.toggle("is-solid", heroBottom <= overlayHeader.offsetHeight);
@@ -82,7 +100,16 @@
     };
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("resize", () => {
+      measure();
+      requestUpdate();
+    });
+    // Fonts change the hero's line breaks, and so where the copy sits
+    document.fonts?.ready.then(() => {
+      measure();
+      requestUpdate();
+    });
+    measure();
     update();
   }
 
