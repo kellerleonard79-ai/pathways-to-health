@@ -387,7 +387,7 @@
   // ==========================================================================
   // Countdown to the conference. data-countdown is when doors open and
   // data-countdown-end when the day finishes, as ISO times with the venue's
-  // offset (2027-02-06T08:00:00-06:00). Days are whole calendar days in the
+  // offset (2027-02-11T16:00:00-06:00). Days are whole calendar days in the
   // visitor's local time (midnight to midnight, so a DST change can't make it
   // off by one), counted to the date written in data-countdown. On the day it
   // says "Today" and data-countdown-today; after data-countdown-end, "Thanks

@@ -114,7 +114,7 @@ function confirmationEmail(r: Registration) {
   const text = [
     `Hi ${first},`,
     "",
-    "You're registered for Pathways to Health on February 6, 2027 at Pensacola High School.",
+    "You're registered for Pathways to Health on Thursday, February 11, 2027, 4:00–7:00 PM, at Pensacola High School.",
     "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
     "",
@@ -129,7 +129,7 @@ function confirmationEmail(r: Registration) {
   <div style="max-width:560px;margin:0 auto">
     <h1 style="margin:0 0 16px;font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;line-height:1.1">You're registered.</h1>
     <p style="margin:0 0 16px">Hi ${escapeHtml(first)},</p>
-    <p style="margin:0 0 24px">See you at <strong>Pathways to Health</strong> on <strong>February 6, 2027</strong> at Pensacola High School.</p>
+    <p style="margin:0 0 24px">See you at <strong>Pathways to Health</strong> on <strong>Thursday, February 11, 2027</strong>, 4:00–7:00 PM, at Pensacola High School.</p>
     <table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 24px">
       ${rows
         .map(

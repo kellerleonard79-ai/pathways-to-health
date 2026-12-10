@@ -118,7 +118,7 @@ Each folder has 21 PNGs with matching names (`{page}-{desktop|tablet|mobile}.png
    - The wording is unchanged pending your call.
 5. **Schedule and content inconsistencies (not silently fixed).**
    - The schedule says "Catered lunch" but `plan.md:107` says lunch is undecided. The home agenda says "Lunch Break" (the schedule's own title for that slot), so it doesn't promise food. The schedule page is unchanged.
-   - There's no end time: closing remarks start at 4:00 PM. The site says "8–4 check-in to closing remarks" rather than inventing an end time.
+   - The event now runs 4:00–7:00 PM on Thursday, February 11, 2027. The agenda was compressed to fit; session times are a draft.
    - The Ask deadline (Jan 18, 2027) may fall before speakers are announced, so students may have to ask without knowing who's speaking.
    - The Grade field offers "Other", but the FAQ says high school and college students. Both are fine together, but worth a look.
    - Whether the event is free isn't stated anywhere (same `plan.md` item).

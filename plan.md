@@ -97,7 +97,7 @@ The site and confirmation email now use a placeholder address, `contact@example.
 
 ### F. Confirm the date
 
-- [x] The date is **Saturday, February 6, 2027**. Updated everywhere: the home hero, countdown, "What we do" section and "Save your seat" section, the register page, the Schedule page header and description, and the confirmation email (redeployed)
+- [x] The date is **Thursday, February 11, 2027, 4:00–7:00 PM** (moved from Saturday, February 6, 8:00 AM–4:00 PM). Updated everywhere: the home hero, countdown, "What we do" section and "Save your seat" section, the register page, the Schedule page header and description, and the confirmation email (redeployed)
 
 ## Worth adding
 

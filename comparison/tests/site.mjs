@@ -48,10 +48,10 @@ ok("no placeholder contact address in any page");
 // ---- Countdown ----
 console.log("Countdown");
 for (const [now, want] of [
-  [[2026, 10, 26, 9], ["72", "days to go"]],
-  [[2026, 10, 26, 23, 59], ["72", "days to go"]],
-  [[2027, 1, 5, 0, 1], ["1", "day to go"]],
-  [[2027, 1, 6, 12], ["Today", "See you there"]],
+  [[2026, 10, 26, 9], ["77", "days to go"]],
+  [[2026, 10, 26, 23, 59], ["77", "days to go"]],
+  [[2027, 1, 10, 0, 1], ["1", "day to go"]],
+  [[2027, 1, 11, 12], ["Today", "Doors open at 4:00 PM"]],
   [[2027, 2, 14, 2, 30], ["hidden"]], // after the date
   [[2027, 2, 13, 12], ["hidden"]],
 ]) {
@@ -72,10 +72,10 @@ for (const [now, want] of [
 // Real "today" against an independent calculation
 {
   const t = new Date();
-  const expect = Math.round((Date.UTC(2027, 1, 6) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+  const expect = Math.round((Date.UTC(2027, 1, 11) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
   await page.goto(`${NEW}/index.html`);
   assert.equal(await page.textContent("[data-countdown-days]"), String(expect));
-  ok(`today it shows ${expect} days (Feb 6, 2027, local time); 1-day, day-of, after-the-date and late-night cases correct`);
+  ok(`today it shows ${expect} days (Feb 11, 2027, local time); 1-day, day-of, after-the-date and late-night cases correct`);
 }
 
 // ---- Mobile menu by keyboard ----

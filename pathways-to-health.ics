@@ -22,13 +22,14 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:pathways-to-health-2027-02-06@pathwaystohealth
-DTSTAMP:20261201T000000Z
-DTSTART;TZID=America/Chicago:20270206T080000
-DTEND;TZID=America/Chicago:20270206T160000
+DTSTAMP:20261210T000000Z
+SEQUENCE:1
+DTSTART;TZID=America/Chicago:20270211T160000
+DTEND;TZID=America/Chicago:20270211T190000
 SUMMARY:Pathways to Health
-DESCRIPTION:A one-day pre-health conference for high school and college stu
- dents. Keynotes\, panels and conversations with doctors\, nurses\, researc
- hers and public health professionals. Check-in opens at 8:00 AM.
+DESCRIPTION:An evening pre-health conference for high school and college st
+ udents. Keynotes\, panels and conversations with doctors\, nurses\, resear
+ chers and public health professionals. Check-in opens at 4:00 PM.
 LOCATION:Pensacola High School\, 500 West Maxwell Street\, Pensacola\, FL 3
  2501
 END:VEVENT
