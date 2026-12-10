@@ -1007,7 +1007,10 @@ body.menu-open .site-header--overlay :focus-visible {
   outline-color: var(--primary);
 }
 
-/* The copy and info panel sit along the bottom */
+/* The copy and info panel sit along the bottom, as far from the bottom
+   edge as they are from the sides: the gutter, plus half of whatever room
+   the hero has beyond the container (a % padding is a share of the
+   hero's width) */
 .hero__body {
   display: flex;
   flex: 1 1 auto;
@@ -1015,7 +1018,8 @@ body.menu-open .site-header--overlay :focus-visible {
   justify-content: flex-end;
   gap: 40px;
   max-width: var(--container);
-  padding-block: 32px 40px;
+  padding-top: 32px;
+  padding-bottom: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
 }
 
 .hero__row {
@@ -1219,7 +1223,7 @@ body.menu-open .site-header--overlay :focus-visible {
   .hero__body {
     justify-content: flex-end;
     gap: var(--space-5);
-    padding-block: var(--space-5);
+    padding-top: var(--space-5);
   }
 
   .hero__row {
