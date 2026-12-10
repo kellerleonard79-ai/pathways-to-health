@@ -60,10 +60,9 @@
   // .is-scrolled once the page moves, .is-solid once the hero's bottom edge
   // has passed under the header. --hero-left clips the scrim to the hero.
   // --scrim-in fades the scrim in as the page scrolls, eased (smoothstep) so
-  // it neither starts nor finishes abruptly. The fade is timed to the first
-  // visible hero element (the ask pill, or the eyebrow on phones, where the
-  // pill is hidden): it's fully in by the time that element is halfway into
-  // the bar, so nothing reaches the links before the scrim does.
+  // it neither starts nor finishes abruptly. The fade is timed to the hero's
+  // first line of text (the eyebrow): it's fully in by the time that line is
+  // halfway into the bar, so nothing reaches the links before the scrim does.
   // ==========================================================================
   const overlayHeader = document.querySelector(".site-header--overlay");
   const hero = document.querySelector(".hero");
@@ -73,9 +72,7 @@
     let fadeRange = 160;
 
     const measure = () => {
-      const first = [...hero.querySelectorAll(".hero__ask, .hero__eyebrow")].find(
-        (el) => el.offsetParent !== null
-      );
+      const first = hero.querySelector(".hero__eyebrow, .hero__title");
       if (!first) return;
       const box = first.getBoundingClientRect();
       const top = box.top + window.scrollY;
